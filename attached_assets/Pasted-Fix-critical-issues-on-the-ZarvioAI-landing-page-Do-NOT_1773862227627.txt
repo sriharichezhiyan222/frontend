@@ -1,0 +1,214 @@
+Fix critical issues on the ZarvioAI landing page.
+Do NOT add any new features.
+Only fix what is broken.
+
+═══════════════════════════════════════════
+FIX 1 — PERFORMANCE (laggy animations)
+═══════════════════════════════════════════
+The page is too laggy. Fix by:
+
+1. Remove the loading screen completely
+   It's causing delays. Delete it entirely.
+
+2. Remove scroll-snap completely
+   It's causing janky scroll behavior.
+   Remove: scroll-snap-type from html
+   Remove: scroll-snap-align from all sections
+   Let the page scroll normally.
+
+3. Reduce all GSAP animations:
+   - Remove parallax effects completely
+   - Remove ScrollTrigger scrub effects
+   - Keep ONLY simple fade-in animations
+   - All durations max 0.4s (not 0.8s)
+   - Remove all filter and blur animations
+   - Remove all scale animations on scroll
+
+4. Custom cursor — disable completely
+   Remove cursor: none
+   Remove cursor tracking JS
+   Too heavy on performance.
+
+5. Replace GSAP ScrollTrigger with simple
+   Intersection Observer for fade-ins:
+   
+   const observer = new IntersectionObserver(
+     (entries) => {
+       entries.forEach(entry => {
+         if (entry.isIntersecting) {
+           entry.target.style.opacity = '1'
+           entry.target.style.transform = 'translateY(0)'
+         }
+       })
+     },
+     { threshold: 0.1 }
+   )
+   
+   Add to every section:
+   style="opacity:0; transform:translateY(30px);
+   transition: opacity 0.4s ease, 
+   transform 0.4s ease"
+   
+   This is lightweight and works perfectly.
+
+6. Keep ONLY these animations:
+   - Ticker scrolling (CSS only, no JS)
+   - Floating logo (CSS only)
+   - Pulsing dots on logo (CSS only)
+   - Simple fade in on scroll (Intersection Observer)
+   - Remove everything else
+
+═══════════════════════════════════════════
+FIX 2 — FEATURES SECTION NOT SHOWING
+═══════════════════════════════════════════
+The features section cards are not visible.
+Fix by:
+
+1. Check if the section has opacity:0 stuck
+   Add this CSS override:
+   .features-section { opacity: 1 !important }
+   .features-section * { opacity: 1 !important }
+
+2. Make sure the 4 feature cards exist 
+   and are visible with no transform stuck:
+   .feature-card { 
+     opacity: 1 !important;
+     transform: none !important;
+   }
+
+3. If cards are missing entirely — 
+   re-add the 4 cards:
+   
+   Card 1: Lead Radar — Coming Soon badge
+   Card 2: AI Deal Room — Live Now badge  
+   Card 3: Ghost Closer — Coming Soon badge
+   Card 4: Lead Marketplace — Coming Soon badge
+   
+   Each card: dark bg, border, hover effect,
+   icon + title + description + badge
+
+4. Remove any GSAP animations targeting 
+   feature cards that may be breaking them.
+   Just let them show normally.
+
+═══════════════════════════════════════════
+FIX 3 — FLYWHEEL SECTION NOT SHOWING
+═══════════════════════════════════════════
+Same fix as features:
+
+1. Force visible:
+   .flywheel-section { opacity: 1 !important }
+
+2. If section is missing — re-add 4 items:
+   Find → Close → Earn → Grow
+   Each with icon, title, description
+   Simple horizontal row with arrows between
+
+3. Remove any broken GSAP targeting this section
+
+═══════════════════════════════════════════
+FIX 4 — NEW PAGES NOT WORKING
+═══════════════════════════════════════════
+Routes /how-it-works, /about, /roadmap, 
+/pricing, /contact are not loading.
+
+Fix the router to include all these routes:
+
+In your router file (App.tsx or similar):
+
+<Route path="/how-it-works" element={<HowItWorks />} />
+<Route path="/about" element={<About />} />
+<Route path="/roadmap" element={<Roadmap />} />
+<Route path="/pricing" element={<PricingPage />} />
+<Route path="/contact" element={<Contact />} />
+
+If the page components don't exist yet —
+create simple placeholder pages for each:
+
+HowItWorks page:
+Dark background
+"How it Works" heading white 48px
+3 steps: Upload → Strategy → Close
+Each step: number + title + description
+Same dark design as landing page
+
+About page:
+Dark background
+"About ZarvioAI" heading
+"We built ZarvioAI because every founder 
+deserves a world-class sales team."
+Mission statement paragraph
+"Built for founders, by founders."
+
+Roadmap page:
+Dark background
+4 columns: Shipped · Building · Next · Future
+List items under each with status dots
+
+Pricing page:
+Dark background
+Same 3 pricing cards from landing page
+(Free / Pro $49 / Agency $149)
+Copy them exactly from the landing page
+
+Contact page:
+Dark background
+Email: hello@zarvio.ai
+Simple form: Name, Email, Message
+"Send Message" blue button
+
+═══════════════════════════════════════════
+FIX 5 — NAVBAR LINKS
+═══════════════════════════════════════════
+Make sure navbar links actually navigate:
+
+"How it works" → /how-it-works
+"Features" → scrolls to #features on homepage
+"Pricing" → /pricing
+"About" → /about (add to navbar)
+"Roadmap" → /roadmap (add to navbar)
+
+On pages other than homepage:
+Clicking "Features" should go back to 
+homepage and scroll to features section.
+
+═══════════════════════════════════════════
+FIX 6 — GENERAL CLEANUP
+═══════════════════════════════════════════
+1. Remove any console errors related to 
+   GSAP or ScrollTrigger
+
+2. Make sure all sections have 
+   padding: 80px 0 minimum so nothing 
+   is squished or hidden
+
+3. Test on Chrome and make sure:
+   - Page scrolls smoothly
+   - All 6 sections visible without scrolling issues
+   - All navbar links work
+   - Features cards show
+   - Flywheel shows
+   - Pricing cards show
+   - Footer shows
+
+4. If GSAP is causing any issues at all —
+   remove it completely from the project.
+   Replace with pure CSS transitions only.
+   Performance is more important than 
+   fancy animations right now.
+
+═══════════════════════════════════════════
+PRIORITY ORDER
+═══════════════════════════════════════════
+Fix in this exact order:
+1. Remove scroll-snap and loading screen
+2. Fix features section visibility
+3. Fix flywheel visibility  
+4. Fix page routes
+5. Fix navbar links
+6. Remove heavy GSAP, use CSS only
+
+Do not add any new content.
+Do not change any existing copy or design.
+Only fix what is broken.
+Show me what you changed after each fix.
