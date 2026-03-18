@@ -1,0 +1,15 @@
+packages:
+  "framer-motion": "For smooth page transitions and complex animations"
+  "@react-three/fiber": "For the requested 3D wireframe sphere in the hero section"
+  "@react-three/drei": "Helpers for the 3D canvas"
+  "three": "Peer dependency for react-three-fiber"
+  "recharts": "For dashboard analytics charts"
+  "clsx": "For classname merging"
+  "tailwind-merge": "For classname merging"
+  "date-fns": "For human readable date formatting"
+  "lucide-react": "For UI icons"
+
+notes:
+  - Using mocked data in TanStack Query hooks where endpoints are missing to ensure fully functional UI
+  - Dashboard runs in light mode with a dark sidebar, while landing/auth pages are entirely dark mode
+  - Zarvio Assistant panel state is managed via React Context/Zustand or local state in the layout

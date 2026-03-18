@@ -1,0 +1,1983 @@
+Complete ZarvioAI rebuild — landing page + full dashboard.
+Keep all existing API connections working exactly as they are.
+This is a design and layout rebuild only.
+
+═══════════════════════════════════════════
+DESIGN SYSTEM — APPLY EVERYWHERE
+═══════════════════════════════════════════
+
+Colors:
+--primary: #2563EB
+--primary-dark: #1D4ED8
+--purple: #7C3AED
+--purple-light: #8B5CF6
+--green: #059669
+--orange: #D97706
+--red: #DC2626
+--dark-bg: #0A0A0F
+--dark-surface: #111118
+--dark-surface-2: #1A1A27
+--dark-border: #1E1E2E
+--dark-border-2: #2A2A3E
+--light-bg: #FAFAFA
+--light-surface: #FFFFFF
+--light-border: #E5E7EB
+--light-border-2: #D1D5DB
+--text-primary: #111827
+--text-secondary: #6B7280
+--text-tertiary: #9CA3AF
+--text-white: #FFFFFF
+--text-white-muted: #9CA3AF
+
+Gradients:
+--gradient-primary: linear-gradient(135deg, #2563EB, #7C3AED)
+--gradient-hero: linear-gradient(135deg, #1E3A8A, #4C1D95)
+--gradient-text: linear-gradient(135deg, #60A5FA, #A78BFA)
+
+Typography:
+Font: Inter, -apple-system, sans-serif
+Weights: 400 regular, 500 medium, 
+600 semibold, 700 bold, 800 extrabold
+Scale: 12, 13, 14, 15, 16, 18, 20, 
+24, 28, 32, 40, 48, 56, 72, 96px
+
+Spacing: 4, 8, 12, 16, 20, 24, 32, 
+40, 48, 64, 80, 100px
+
+Border radius: 6, 8, 12, 16, 20, 24px
+pill: 999px
+
+Shadows:
+--shadow-sm: 0 1px 3px rgba(0,0,0,0.08)
+--shadow-md: 0 4px 16px rgba(0,0,0,0.1)
+--shadow-lg: 0 8px 32px rgba(0,0,0,0.15)
+--shadow-glow-blue: 0 0 40px rgba(37,99,235,0.3)
+--shadow-glow-purple: 0 0 40px rgba(124,58,237,0.3)
+
+Transitions: all 0.2s ease (default)
+Animations: fade-in, slide-up, scale-in
+
+═══════════════════════════════════════════
+PART 1 — LANDING PAGE (route: /)
+═══════════════════════════════════════════
+Full dark cinematic design.
+Shown to visitors before login.
+
+--- INTERACTIVE BACKGROUNDS ---
+
+Grid lines (all dark sections):
+background-image:
+  linear-gradient(#1E2A4A22 1px, transparent 1px),
+  linear-gradient(90deg, #1E2A4A22 1px, transparent 1px)
+background-size: 60px 60px
+position: fixed, z-index: 0
+
+Glowing orbs (CSS only):
+Orb 1: bottom-left
+  position: absolute
+  width: 800px, height: 800px
+  bottom: -400px, left: -400px
+  background: radial-gradient(circle,
+    rgba(37,99,235,0.15), transparent 70%)
+  pointer-events: none
+
+Orb 2: top-right
+  position: absolute
+  width: 600px, height: 600px
+  top: -300px, right: -300px
+  background: radial-gradient(circle,
+    rgba(124,58,237,0.15), transparent 70%)
+
+3D Abstract Ball (Three.js):
+Canvas behind hero content
+Rotating wireframe sphere
+color: #2563EB lines, opacity 0.3
+Reacts to mouse movement (slight tilt)
+Slow continuous rotation
+Size: 500px centered in hero
+z-index: 1 (behind text)
+
+Water Waves (SVG animation):
+Between major sections
+Animated SVG wave path
+color: matches next section background
+smooth 3s loop animation
+
+--- NAVBAR ---
+position: fixed, top: 0, width: 100%
+z-index: 1000
+height: 64px
+initial: background transparent
+on scroll (>50px): 
+  background: rgba(10,10,15,0.85)
+  backdrop-filter: blur(20px)
+  border-bottom: 1px solid #1E1E2E
+
+Layout: flex, space-between, 
+padding: 0 48px
+
+Left:
+Blue Z icon (32px, rounded-12, 
+background: --gradient-primary) +
+"ZarvioAI" white 18px bold
+
+Center (hidden mobile):
+Links: Features | How it works | 
+Pricing | Roadmap
+color: #9CA3AF, font-size: 14px
+hover: white, transition 0.2s
+gap: 32px
+
+Right:
+"Sign in" — gray text, 14px,
+hover: white
+Gap: 16px
+"Get Started Free" — pill button
+background: --gradient-primary
+padding: 10px 20px
+border-radius: 999px
+font-size: 14px font-weight: 600
+box-shadow: --shadow-glow-blue
+hover: brightness(1.1) scale(1.02)
+
+Mobile: hamburger menu button (right)
+Opens full screen dark overlay menu
+
+--- HERO SECTION ---
+min-height: 100vh
+background: --dark-bg
+display: flex, align-items: center
+justify-content: center
+position: relative
+overflow: hidden
+padding-top: 64px (navbar height)
+
+Content (z-index: 2, text-align: center):
+max-width: 800px, margin: 0 auto
+padding: 0 24px
+
+Badge (top):
+display: inline-flex, align-items: center
+gap: 8px
+background: rgba(37,99,235,0.12)
+border: 1px solid rgba(37,99,235,0.25)
+border-radius: 999px
+padding: 6px 16px
+margin-bottom: 32px
+font-size: 13px, color: #93BBFD
+"⚡ The AI Revenue Team for Every Business"
+
+Headline:
+font-size: clamp(48px, 8vw, 88px)
+font-weight: 800
+line-height: 1.05
+letter-spacing: -3px
+margin-bottom: 24px
+
+Line 1: "Your AI Revenue Team."
+color: white
+
+Line 2: gradient text
+background: --gradient-text
+-webkit-background-clip: text
+-webkit-text-fill-color: transparent
+"Always Closing."
+
+Subheadline:
+font-size: clamp(16px, 2vw, 20px)
+color: #9CA3AF
+max-width: 560px
+margin: 0 auto 40px
+line-height: 1.7
+"Replace your entire sales team with AI.
+Find leads, close deals, turn wasted
+prospects into income — like having a
+$50K/month team for free."
+
+CTA Buttons (flex, center, gap: 16px):
+Button 1: "Start for Free →"
+  background: --gradient-primary
+  padding: 16px 36px
+  border-radius: 999px
+  font-size: 16px, font-weight: 600
+  color: white
+  box-shadow: --shadow-glow-blue
+  hover: scale(1.03) brightness(1.1)
+  transition: all 0.2s
+
+Button 2: "Watch Demo ▶"
+  background: transparent
+  border: 1.5px solid rgba(255,255,255,0.2)
+  padding: 16px 36px
+  border-radius: 999px
+  font-size: 16px
+  color: white
+  hover: border-color white 
+  background: rgba(255,255,255,0.05)
+
+Below buttons:
+margin-top: 16px
+font-size: 13px, color: #6B7280
+"No credit card required ·
+Free forever plan · Setup in 2 minutes"
+
+Stats bar:
+margin-top: 80px
+padding-top: 48px
+border-top: 1px solid #1E1E2E
+display: flex, justify-content: center
+gap: 64px
+
+3 stats:
+"10,000+" | white 40px 800 weight
+"Leads Analyzed" | gray 14px
+"|" separator: 1px solid #2A2A3E
+
+"3x" | white 40px 800
+"Higher Close Rate" | gray 14px
+
+"$2M+" | white 40px 800
+"Pipeline Generated" | gray 14px
+
+--- FEATURES SECTION ---
+background: #0F0F17
+padding: 120px 0
+position: relative
+
+SVG wave top (transition from hero)
+
+Top center:
+"FEATURES" — blue 11px uppercase 
+letter-spacing: 0.15em
+margin-bottom: 12px
+
+"Everything your revenue" white 48px 800
+"team does. Automated." 
+gradient text (--gradient-text) 48px 800
+
+Subheading: gray 18px
+"Intelligent. Personalised. Always on."
+margin-bottom: 64px
+
+4 cards grid (2x2, gap: 24px):
+max-width: 1100px, margin: 0 auto
+padding: 0 48px
+
+Each card base style:
+background: rgba(255,255,255,0.02)
+border: 1px solid rgba(255,255,255,0.06)
+border-radius: 20px
+padding: 36px
+transition: all 0.3s ease
+cursor: default
+
+Each card hover:
+border-color: rgba(37,99,235,0.35)
+background: rgba(37,99,235,0.04)
+transform: translateY(-6px)
+box-shadow: --shadow-glow-blue
+
+Card icon container:
+width: 52px, height: 52px
+border-radius: 14px
+display: flex, align-items: center
+justify-content: center
+margin-bottom: 20px
+font-size: 24px
+
+Card 1 — Lead Radar:
+icon bg: rgba(37,99,235,0.15), icon: 📡
+title: "Lead Radar" white 20px 700
+body: "Watches the internet 24/7 for
+buying signals. Get alerted the moment
+someone needs what you sell."
+color: #9CA3AF, 15px, line-height: 1.6
+badge: "Coming Soon"
+  background: rgba(217,119,6,0.15)
+  color: #FCD34D
+  border: 1px solid rgba(217,119,6,0.3)
+  border-radius: 999px
+  padding: 3px 10px, font-size: 11px
+  margin-top: 20px
+
+Card 2 — AI Deal Room:
+icon bg: rgba(124,58,237,0.15), icon: 🤝
+title: "AI Deal Room"
+body: "Full negotiation intelligence
+per prospect. Deal size, objections,
+win strategy — AI generated instantly."
+badge: "Live Now"
+  background: rgba(5,150,105,0.15)
+  color: #34D399
+  border: 1px solid rgba(5,150,105,0.3)
+
+Card 3 — Ghost Closer:
+icon bg: rgba(37,99,235,0.15), icon: 👻
+title: "Ghost Closer"
+body: "Live AI co-pilot during sales
+calls. Real-time suggestions as the
+conversation happens. Close 3x more."
+badge: "Coming Soon"
+
+Card 4 — Lead Marketplace:
+icon bg: rgba(124,58,237,0.15), icon: 🔄
+title: "Lead Marketplace"
+body: "Turn irrelevant leads into
+income. Pass them to other ZarvioAI
+users and get paid automatically."
+badge: "Coming Soon"
+
+--- HOW IT WORKS ---
+background: --dark-bg
+padding: 120px 0
+position: relative
+
+SVG wave top
+
+Top center:
+"HOW IT WORKS" blue uppercase label
+"From zero to closed" white 48px 800
+"deal in minutes." gradient text 48px 800
+
+3 steps (flex row, gap: 0):
+max-width: 1000px, margin: 64px auto 0
+padding: 0 48px
+
+Each step: flex-1, text-align: center
+position: relative
+
+Step number:
+font-size: 88px, font-weight: 800
+line-height: 1
+margin-bottom: 16px
+
+Step 1 number: 
+background: --gradient-primary
+-webkit-background-clip: text
+-webkit-text-fill-color: transparent
+"01"
+
+Step 2 number: purple gradient "02"
+Step 3 number: green gradient "03"
+
+Icon circle:
+width: 64px, height: 64px
+border-radius: 50%
+background: rgba(37,99,235,0.1)
+border: 1px solid rgba(37,99,235,0.2)
+margin: 0 auto 20px
+display: flex, align-items: center
+justify-content: center
+font-size: 28px
+
+Title: white 22px 700, margin-bottom: 12px
+Body: gray 15px, line-height: 1.6
+max-width: 240px, margin: 0 auto
+
+Step 1: icon ⬆, title "Upload Your Leads"
+body: "Drop a CSV or describe who you want.
+AI instantly scores and ranks every prospect."
+
+Arrow between steps:
+position: absolute, right: -20px, top: 40%
+color: #2A2A3E, font-size: 24px "→"
+
+Step 2: icon ⚡, title "AI Builds Strategy"
+body: "Deal size, objections, personalised
+outreach — all generated in seconds."
+
+Step 3: icon 🏆, title "Close With Confidence"
+body: "Enter your Deal Room armed with
+everything needed to win the deal."
+
+--- FLYWHEEL SECTION ---
+background: #0F0F17
+padding: 120px 0
+
+SVG wave top
+
+Top center:
+"THE FLYWHEEL" blue uppercase
+"Gets smarter" white 48px 800
+"every single day." gradient 48px 800
+gray subheading 18px:
+"More users = more data = better AI =
+higher close rates = more revenue"
+
+4 items flex row, centered:
+gap: 0, max-width: 1000px
+margin: 64px auto 0
+
+Each flywheel item:
+flex: 1, text-align: center
+position: relative
+
+Icon circle (60px):
+gradient border (2px)
+background: dark
+centered icon 28px
+
+Item 1 — blue:
+icon: 🎯, "Find"
+"Lead Radar finds
+opportunities others miss"
+
+Arrow → between items
+font-size: 20px, color: #2A2A3E
+
+Item 2 — purple:
+icon: 🤝, "Close"
+"Ghost Closer wins
+deals in real time"
+
+Arrow →
+
+Item 3 — green:
+icon: 💰, "Earn"
+"Marketplace turns wasted
+leads into income"
+
+Arrow →
+
+Item 4 — orange:
+icon: 🚀, "Grow"
+"AI Board Member guides
+your next move"
+
+Curved arrow back to start (CSS):
+Small "↩ loops back" gray text
+below the row
+
+--- PRICING SECTION ---
+background: --dark-bg
+padding: 120px 0
+
+SVG wave top
+
+Top center:
+"PRICING" blue uppercase
+"Start free." white 48px 800
+"Scale as you grow." gradient 48px 800
+
+3 cards flex row, gap: 24px
+max-width: 1000px, margin: 64px auto 0
+padding: 0 48px
+align-items: center
+
+FREE CARD:
+background: rgba(255,255,255,0.02)
+border: 1px solid #1E1E2E
+border-radius: 24px
+padding: 40px 32px
+
+Plan name: "Free" gray 12px uppercase
+Price: "$0" white 56px 800 + 
+       "/month" gray 20px
+Divider: 1px #1E1E2E, margin: 24px 0
+
+Features (green checkmarks):
+✓ 50 leads per month
+✓ AI Deal Room (3 per month)
+✓ Basic outreach generator
+✓ Analytics dashboard
+✓ CSV import
+
+Button: "Get Started Free"
+border: 1.5px solid rgba(255,255,255,0.15)
+color: white, background: transparent
+border-radius: 999px, padding: 12px 24px
+width: 100%, font-size: 15px
+hover: background rgba(255,255,255,0.05)
+
+PRO CARD (featured):
+transform: scale(1.05)
+background: linear-gradient(135deg,
+  rgba(37,99,235,0.12),
+  rgba(124,58,237,0.12))
+border: 1.5px solid rgba(37,99,235,0.4)
+border-radius: 24px
+padding: 40px 32px
+box-shadow: --shadow-glow-blue
+
+"Most Popular" badge above card:
+background: --gradient-primary
+color: white, border-radius: 999px
+padding: 4px 16px, font-size: 12px
+text-align: center, margin-bottom: 16px
+
+Plan: "Pro", Price: "$49/month"
+
+Features:
+✓ Unlimited leads
+✓ Full AI Deal Room
+✓ Email sending (Resend)
+✓ Advanced analytics
+✓ AI outreach generator
+✓ Campaigns manager
+✓ Priority support
+✓ Lead Marketplace (coming soon)
+
+Button: "Start Pro Trial"
+background: --gradient-primary
+color: white, border-radius: 999px
+padding: 12px 24px, width: 100%
+font-size: 15px, font-weight: 600
+box-shadow: --shadow-glow-blue
+hover: brightness(1.1)
+
+AGENCY CARD:
+Same base as Free card
+Plan: "Agency", Price: "$149/month"
+
+Features:
+✓ Everything in Pro
+✓ AI Board Member reports
+✓ Ghost Closer (coming soon)
+✓ White label
+✓ 5 team seats
+✓ API access
+✓ Dedicated support
+✓ Custom integrations
+
+Button: "Contact Sales"
+Same style as Free button
+
+--- FOOTER CTA BANNER ---
+margin: 0 48px 80px
+background: --gradient-hero
+border-radius: 24px
+padding: 80px 48px
+text-align: center
+position: relative
+overflow: hidden
+
+Glow orb inside banner:
+absolute center
+radial-gradient blue glow
+
+"Your AI revenue team" white 48px 800
+"is waiting." gradient text 48px 800
+gray 18px subheading:
+"Join thousands of founders replacing
+expensive sales teams with AI."
+margin: 24px 0 40px
+
+"Start for Free →" button:
+background: white, color: #1E3A8A
+border-radius: 999px
+padding: 16px 40px, font-size: 16px 600
+hover: scale(1.03)
+
+--- FOOTER ---
+background: --dark-bg
+padding: 64px 48px 32px
+border-top: 1px solid #1E1E2E
+
+4 columns grid:
+
+Col 1 (wider):
+Logo + tagline
+"ZarvioAI is the AI revenue team
+for every business on earth."
+gray 14px, max-width: 200px
+Social icons (X, LinkedIn, GitHub):
+40px circles, dark border
+hover: blue border, icon turns blue
+
+Col 2: "Product"
+Features, Pricing, Roadmap,
+Changelog, Status
+
+Col 3: "Company"
+About, Blog, Careers, Press, Contact
+
+Col 4: "Legal"
+Privacy Policy, Terms of Service,
+Security, Cookie Policy
+
+Bottom bar:
+border-top: 1px solid #1E1E2E
+padding-top: 32px, margin-top: 48px
+flex, space-between
+"© 2025 ZarvioAI. Built for the builders."
+gray 13px
+Right: "Made with ❤️ for founders"
+
+═══════════════════════════════════════════
+PART 2 — AUTH PAGES
+═══════════════════════════════════════════
+
+Route: /auth or /login and /register
+Dark background matching landing page
+Centered card (max-width: 440px)
+
+Card:
+background: #111118
+border: 1px solid #1E1E2E
+border-radius: 24px
+padding: 48px 40px
+
+Logo centered top
+Heading: "Welcome back" or 
+"Create your account"
+white 28px 700
+Subheading: gray 15px
+
+Form fields:
+Label: gray 13px, margin-bottom: 6px
+Input: 
+  background: #0A0A0F
+  border: 1px solid #2A2A3E
+  border-radius: 10px
+  padding: 12px 16px
+  color: white, font-size: 15px
+  width: 100%
+  focus: border-color #2563EB
+  outline: none
+
+Fields: Email, Password
+Forgot password link (login only)
+
+Submit button:
+background: --gradient-primary
+full width, border-radius: 999px
+padding: 14px, font-size: 15px 600
+color: white
+box-shadow: --shadow-glow-blue
+hover: brightness(1.1)
+
+Switch link below:
+"Don't have an account? Sign up"
+or "Already have an account? Sign in"
+gray 14px, blue link
+
+═══════════════════════════════════════════
+PART 3 — ONBOARDING (route: /onboarding)
+═══════════════════════════════════════════
+Shows ONCE on first login.
+Full screen dark background.
+Saves to localStorage: "zarvio_profile"
+
+Layout:
+Logo top center
+Progress indicator: 3 dots
+● ○ ○ → ● ● ○ → ● ● ●
+Active dot: blue filled 10px
+Inactive: dark border 10px
+Transition smooth between steps
+
+Card:
+max-width: 560px, margin: 0 auto
+background: #111118
+border: 1px solid #1E1E2E
+border-radius: 24px
+padding: 48px 40px
+margin-top: 48px
+
+STEP 1: "What are you selling?"
+Subtitle: gray 15px
+"Zarvio personalises everything
+based on your answer"
+
+Large textarea:
+background: #0A0A0F
+border: 1px solid #2A2A3E
+border-radius: 12px
+padding: 16px
+color: white, font-size: 15px
+min-height: 80px, resize: none
+placeholder: "e.g. Cloud consulting
+to IT companies in Europe"
+focus: border-color --primary
+
+Example pills below (clickable):
+"Cloud Consulting" | "AI Automation" |
+"Marketing Services" | "SaaS Software" |
+"Web Development" | "Sales Training"
+Clicking fills the textarea
+
+"Continue →" button:
+--gradient-primary, full width
+border-radius: 999px, padding: 14px
+
+STEP 2: "What's your typical deal size?"
+Subtitle: "This calibrates your
+negotiation strategies"
+
+4 large pill buttons (2x2 grid):
+Each: full border-radius card
+padding: 20px 24px, text-align: center
+border: 1.5px solid #2A2A3E
+background: transparent, color: white
+
+"$1K - $5K" with gray subtitle
+"Project or small retainer"
+
+"$5K - $20K"
+"Mid-size engagements"
+
+"$20K - $100K"
+"Enterprise deals"
+
+"$100K+"
+"Large contracts"
+
+Selected state:
+border-color: --primary
+background: rgba(37,99,235,0.1)
+blue checkmark top-right
+
+STEP 3: "Who makes the buying decision?"
+Subtitle: "We'll prioritise these
+roles in your lead scoring"
+
+Multi-select pills (wrap):
+"CEO / Founder" | "CTO" | "VP Sales" |
+"Head of Department" | "Director" |
+"Procurement Manager" | "IT Manager" |
+"Marketing Director" | "Anyone"
+
+Each pill:
+padding: 8px 16px, border-radius: 999px
+border: 1.5px solid #2A2A3E
+background: transparent, color: white
+font-size: 14px, cursor: pointer
+
+Selected:
+background: rgba(37,99,235,0.15)
+border-color: --primary
+color: #93BBFD
+
+"Let's go →" button:
+--gradient-primary, full width
+
+COMPLETION SCREEN:
+Full screen dark
+Large animated checkmark (green)
+CSS animation: scale 0 → 1, 
+stroke-dashoffset animation
+
+"You're all set!" white 40px 800
+"ZarvioAI is now personalised for you."
+gray 18px
+
+"Your AI agents are activating..."
+with 3 dots loading animation
+
+Auto redirects to /dashboard 
+after 2.5 seconds
+
+Save to localStorage:
+{
+  completed: true,
+  service: "...",
+  deal_size: "...",
+  target_titles: [...],
+  created_at: timestamp
+}
+
+Pass to ALL API calls:
+service and deal_size in request body
+
+═══════════════════════════════════════════
+PART 4 — DASHBOARD LAYOUT
+═══════════════════════════════════════════
+
+Overall structure:
+- Dark icon sidebar (64px, left)
+- Light main content (flex-1)
+- Zarvio assistant panel (260px, right, 
+  toggleable)
+- Dark top bar (fixed, full width 
+  minus sidebar)
+
+--- ICON SIDEBAR ---
+position: fixed, left: 0, top: 0
+height: 100vh, width: 64px
+background: #111118
+border-right: 1px solid #1E1E2E
+z-index: 100
+display: flex, flex-direction: column
+transition: width 0.25s ease
+
+EXPANDED on hover:
+width: 220px
+Labels visible (fade in 0.2s)
+Section labels appear
+
+TOP: Logo
+Collapsed: Z icon (32px blue square)
+Expanded: Z icon + "ZarvioAI" white 16px bold
+
+NAVIGATION:
+Scrollable middle section
+flex: 1, overflow-y: auto
+padding: 8px
+
+Section label (expanded only):
+font-size: 10px, color: #4B5563
+text-transform: uppercase
+letter-spacing: 0.1em
+padding: 16px 12px 4px
+
+Nav item base:
+display: flex, align-items: center
+gap: 10px
+padding: 10px 12px
+border-radius: 10px
+cursor: pointer
+color: #6B7280
+font-size: 13px, font-weight: 500
+transition: all 0.15s
+margin-bottom: 2px
+white-space: nowrap
+overflow: hidden
+
+Nav item hover:
+background: rgba(255,255,255,0.05)
+color: white
+
+Nav item active:
+background: rgba(37,99,235,0.12)
+color: white
+border-left: 3px solid #2563EB
+
+Icons: 18px, flex-shrink: 0
+
+Tooltip (collapsed state only):
+position: absolute
+left: 72px
+background: #1E1E2E
+color: white
+padding: 5px 10px
+border-radius: 8px
+font-size: 12px
+white-space: nowrap
+pointer-events: none
+opacity: 0, transition: opacity 0.15s
+show after 400ms hover delay
+z-index: 200
+
+Small triangle arrow:
+left: -5px, vertically centered
+border-right: 5px solid #1E1E2E
+border-top: 4px solid transparent
+border-bottom: 4px solid transparent
+
+SECTIONS AND ITEMS:
+
+"HOME" section:
+⚡ Battle Plan — "NEW" orange dot
+🔍 Lead Explorer
+📡 Lead Radar — gray dot (soon)
+
+"ENGAGE" section:
+✉ Emails
+in LinkedIn — gray dot (soon)
+📞 Calls — gray dot (soon)
+⚡ Sequences — gray dot (soon)
+
+"CLOSE" section:
+🤝 Deal Room — red "5" badge
+👻 Ghost Closer — gray dot (soon)
+📋 Saved Leads
+
+"GROW" section:
+📢 Campaigns
+📈 Analytics
+📄 Templates
+👑 AI Board Member — gray dot (soon)
+
+"MARKETPLACE" section:
+🔄 Lead Marketplace — gray dot (soon)
+
+BOTTOM (fixed):
+AI status card (expanded only):
+background: #1A1A27
+border: 1px solid #2A2A3E
+border-radius: 10px
+margin: 8px
+padding: 10px 12px
+
+Green pulsing dot + 
+"AI Agents Active" white 12px 500
+"4 agents · 5 leads waiting" gray 11px
+
+Collapsed: just green pulsing dot (8px)
+
+User section:
+Avatar circle (initials, 
+background: --gradient-primary, 32px)
+Expanded: name + "Free Plan" gray pill
+
+Settings gear icon
+Sign out icon (red on hover)
+
+--- TOP BAR ---
+position: fixed, top: 0
+left: 64px (sidebar width)
+right: 0
+height: 56px
+background: rgba(255,255,255,0.95)
+backdrop-filter: blur(10px)
+border-bottom: 1px solid #E5E7EB
+z-index: 99
+display: flex, align-items: center
+padding: 0 24px, gap: 16px
+
+Left: Page title
+font-size: 16px, font-weight: 600
+color: #111827
+
+Center: Global search
+input with search icon
+background: #F9FAFB
+border: 1px solid #E5E7EB
+border-radius: 10px
+padding: 8px 16px 8px 40px
+font-size: 14px, width: 320px
+placeholder: "Search leads, deals..."
+focus: border-color --primary
+
+Right:
+Notification bell (gray, red dot if alerts)
+"Upgrade to Pro" button:
+background: --gradient-primary
+color: white, border-radius: 999px
+padding: 6px 16px, font-size: 13px
+User avatar (32px circle)
+
+--- MAIN CONTENT ---
+margin-left: 64px
+margin-top: 56px (topbar height)
+min-height: calc(100vh - 56px)
+background: #FAFAFA
+padding: 32px
+transition: margin-right 0.25s
+
+When Zarvio panel open:
+margin-right: 260px
+
+--- ZARVIO ASSISTANT PANEL ---
+position: fixed, right: 0, top: 56px
+height: calc(100vh - 56px)
+width: 260px
+background: white
+border-left: 1px solid #E5E7EB
+z-index: 98
+transform: translateX(100%)
+transition: transform 0.25s ease
+
+When open:
+transform: translateX(0)
+
+Toggle button:
+position: fixed, right: 0
+top: 50%, transform: translateY(-50%)
+when panel closed:
+  right: 0
+when panel open:
+  right: 260px
+
+Button style:
+background: #111118
+color: white
+padding: 12px 8px
+border-radius: 8px 0 0 8px
+writing-mode: vertical-rl
+font-size: 12px, font-weight: 500
+cursor: pointer
+"Zarvio ●" with green dot
+
+Panel header:
+padding: 16px
+border-bottom: 1px solid #E5E7EB
+flex, space-between
+
+Left: green dot + "Zarvio" 15px 600
+      "AI assistant" gray 12px below
+Right: X close button gray
+
+Chat area:
+flex: 1, overflow-y: auto
+padding: 12px 16px
+
+Messages:
+Zarvio: bg #F3F4F6, left aligned
+  "Zarvio" gray 11px label above
+User: bg #EFF6FF, right aligned
+  margin-left: 24px
+  "You" blue 11px label above
+Both: border-radius 12px
+padding: 10px 12px, font-size: 13px
+line-height: 1.6, margin-bottom: 8px
+
+Action buttons inside messages:
+full width, small blue outline button
+font-size: 12px, padding: 6px 12px
+border-radius: 8px
+navigates to relevant page on click
+
+Quick pills:
+padding: 8px 16px
+border-top: 1px solid #E5E7EB
+"Quick actions" gray 11px label
+flex-wrap: wrap, gap: 6px
+
+Pills:
+font-size: 11px
+border: 1px solid #E5E7EB
+border-radius: 999px
+padding: 4px 10px
+color: #6B7280
+cursor: pointer
+hover: border-color --primary color: blue
+
+Pills change per page context.
+
+Input area:
+padding: 12px 16px
+border-top: 1px solid #E5E7EB
+flex, gap: 8px
+
+Input: flex 1, 13px
+background: #F9FAFB
+border: 1px solid #E5E7EB
+border-radius: 8px, padding: 8px 12px
+focus: border --primary
+
+"Ask" blue button:
+background: --primary
+color: white, border-radius: 8px
+padding: 8px 14px, font-size: 13px
+
+Smart responses same as before
+(contact/call → Anna Schmidt suggestion,
+deal/close → Deal Room suggestion,
+pipeline → Analytics suggestion,
+outreach → generate message)
+
+═══════════════════════════════════════════
+PART 5 — DASHBOARD PAGES
+═══════════════════════════════════════════
+
+--- TODAY'S BATTLE PLAN ---
+Default page after login.
+Background: white with subtle
+particle string animation
+(canvas element behind content,
+very faint blue particles, 
+slow random movement,
+drawn with requestAnimationFrame)
+
+Greeting card (full width):
+background: linear-gradient(135deg,
+  #1E3A8A, #4C1D95)
+border-radius: 20px
+padding: 32px 40px
+color: white, margin-bottom: 32px
+position: relative, overflow: hidden
+
+Glow orb inside (CSS):
+absolute, width: 400px, height: 400px
+right: -100px, top: -100px
+radial-gradient blue
+
+Content:
+"Good morning! ☀️" gray 14px
+"Here's your battle plan" white 32px 800
+"for today." gradient text 32px 800
+Date + day below: gray 14px
+
+Right side: 3 mini stat pills
+"5 Hot Leads" green pill
+"3 Deals Active" blue pill  
+"8 Emails Ready" purple pill
+
+3 STAT CARDS (grid 3 cols):
+Each card:
+background: white
+border: 1px solid #E5E7EB
+border-radius: 16px
+padding: 24px
+box-shadow: --shadow-sm
+
+Card 1:
+green icon circle (target)
+"Hot Leads" gray 13px uppercase
+"5" dark 36px 800
+"+2 since yesterday" green 12px
+
+Card 2:
+blue icon circle (handshake)
+"Deals in Progress"
+"3" dark 36px 800
+"$47K potential" blue 12px
+
+Card 3:
+purple icon circle (mail)
+"Emails to Send"
+"8" dark 36px 800
+"AI drafted all of them" purple 12px
+
+PRIORITY ACTIONS:
+Heading: "Your AI recommends" 
+dark 20px 700 + 
+"Based on your pipeline activity" gray 13px
+
+3 action cards:
+
+Card 1 — URGENT (red left border 4px):
+background: white
+border: 1px solid #E5E7EB
+border-left: 4px solid #DC2626
+border-radius: 12px
+padding: 20px 24px
+
+"🔥 Strike Now" red 11px uppercase bold
+"Anna Schmidt opened your email 
+4 times this morning."
+dark 15px 600, margin: 8px 0
+"CEO at SkyLayer Consulting · 
+90% close score"
+gray 13px
+
+Two buttons flex:
+"Open Deal Room" blue small
+"Send Follow Up" outlined small
+
+Card 2 — IMPORTANT (blue left border):
+"📞 Call Today" blue uppercase
+"Michael Chang hasn't replied in 3 days."
+"His vendor contract ends this month."
+"CTO · NetCore Solutions"
+
+"Get Call Script" | "Send Email"
+
+Card 3 — OPPORTUNITY (green left border):
+"💰 New Opportunity" green uppercase
+"David Miller just listed 
+'evaluating new tools' on LinkedIn."
+"High buying signal detected."
+"Head of Infrastructure · InfraTech"
+
+"View Profile" | "Add to Pipeline"
+
+PIPELINE SNAPSHOT:
+margin-top: 32px
+Heading: "Pipeline this week" dark 20px 700
+
+Horizontal funnel visualization:
+4 stages with counts and bars:
+"Leads (47)" → "Contacted (23)" → 
+"In Negotiation (5)" → "Closed (2)"
+
+Each stage:
+label gray 13px above
+number dark 24px 700
+progress bar (full width of stage)
+color: blue, purple, orange, green
+
+Percentage between stages:
+"49% →" gray 12px
+
+RECENT ACTIVITY:
+margin-top: 32px
+Heading: "Recent activity" dark 20px 700
+
+Timeline list (max 6 items):
+Each item: flex, gap: 12px
+Left: colored dot (8px) on vertical line
+Content: action description 14px
+Time: "2h ago" gray 12px, right side
+
+Items (dummy + real mixed):
+● green: "Lead scored — Sarah Jenkins (HIGH 85)"
+● blue: "Email sent — Michael Chang"
+● purple: "Deal Room opened — Anna Schmidt"
+● gray: "5 leads imported — fintech_leads.csv"
+● green: "Deal closed — James Wilson — $18K"
+
+AI INSIGHT CARD:
+margin-top: 32px
+background: linear-gradient(135deg,
+  rgba(37,99,235,0.06), 
+  rgba(124,58,237,0.06))
+border: 1px solid rgba(37,99,235,0.15)
+border-radius: 16px
+padding: 24px 28px
+
+Left: lightbulb icon in blue circle
+Right content:
+"Weekly insight from your AI" 
+blue 11px uppercase
+"IT Services companies in Europe are
+closing 40% faster than other segments.
+Double down here next week for 
+maximum ROI."
+dark 15px, line-height 1.6
+"View Full Report →" blue link 13px
+
+--- LEAD EXPLORER ---
+Apollo-style professional data tool.
+
+TOP SECTION:
+Page title: "Lead Explorer" dark 24px 800
+Subtitle: "Find, score and manage 
+your ideal prospects"
+
+Two tabs: 
+"Find People" (active, blue underline) |
+"Find Companies"
+
+Right side: 
+"Filters" button (outlined, 
+filter icon, opens left panel)
+"Import CSV" blue button
+"+ Add Lead" outlined button
+
+CRITERIA/FILTER BAR (Apollo style):
+Full width, below tabs
+background: white
+border: 1px solid #E5E7EB
+border-radius: 12px
+padding: 12px 16px
+display: flex, flex-wrap: wrap
+gap: 8px, align-items: center
+
+Filter pills (each clickable):
+"Industry ▾" | "Job Title ▾" | 
+"Company Size ▾" | "Location ▾" |
+"Score ▾" | "Keywords ▾" |
+"Email Status ▾" | "+ More"
+
+Each pill:
+border: 1px solid #E5E7EB
+border-radius: 999px
+padding: 6px 14px
+font-size: 13px, color: #374151
+hover: border-color --primary
+       background: #EFF6FF
+
+Dropdown on click (absolute positioned):
+background: white
+border: 1px solid #E5E7EB
+border-radius: 12px
+padding: 12px
+box-shadow: --shadow-lg
+min-width: 220px
+z-index: 50
+
+Dropdown has:
+Search input at top
+Checkbox list of options
+"Apply" blue button
+"Clear" gray link
+
+Industry options:
+☐ SaaS, ☐ Fintech, ☐ Healthcare,
+☐ Ecommerce, ☐ AI & Automation,
+☐ IT Services, ☐ Marketing,
+☐ Education, ☐ Real Estate, ☐ Other
+
+Job Title options:
+☐ CEO / Founder, ☐ CTO, ☐ COO,
+☐ VP Sales, ☐ VP Marketing,
+☐ Head of Department, ☐ Director,
+☐ Manager, ☐ Team Lead
+
+Company Size:
+☐ 1-10, ☐ 11-50, ☐ 51-200,
+☐ 201-1000, ☐ 1000+
+
+Location: text search input
+
+Score: 
+Range slider 0-100
+Presets: High (70+) | Medium | Low
+
+MANUAL SEARCH BAR:
+Below filter bar
+Large search input full width:
+"Search by name, company, email..."
+search icon left, 
+"Search" blue button right
+border-radius: 12px, padding: 14px
+
+RESULTS BAR:
+flex, space-between
+"Total: 47 · High Priority: 12 · 
+Imported: 35 · Manual: 12"
+gray 13px
+
+Right: 
+"Sort by: Score ▾" dropdown
+Grid/Table view toggle icons
+
+DATA TABLE:
+background: white
+border: 1px solid #E5E7EB
+border-radius: 16px
+overflow: hidden
+
+Header row:
+background: #F9FAFB
+border-bottom: 1px solid #E5E7EB
+padding: 12px 16px
+
+Columns with sort arrows (↕):
+☐ | NAME | COMPANY | TITLE | 
+SCORE | INDUSTRY | LOCATION | ACTION
+
+Widths:
+Checkbox: 44px
+Name: 200px
+Company: 160px
+Title: 160px
+Score: 110px
+Industry: 130px
+Location: 130px
+Action: 180px
+
+Each data row:
+padding: 14px 16px
+border-bottom: 1px solid #F3F4F6
+transition: background 0.15s
+
+Hover: background #F0F7FF
+
+Checkbox column:
+Standard checkbox (blue when checked)
+
+Name column:
+Avatar circle (initials, 
+gradient background, 36px, 
+border-radius: 50%)
+Name: dark 14px 600
+Email: gray 12px below
+
+Company: dark 14px
+Title: gray 14px
+
+Score: colored badge
+High (70+): 
+  background: #D1FAE5, color: #065F46
+  "HIGH XX"
+Medium (40-69):
+  background: #FEF3C7, color: #92400E
+  "MED XX"
+Low (0-39):
+  background: #FEE2E2, color: #991B1B
+  "LOW XX"
+font-size: 12px, font-weight: 600
+padding: 3px 8px, border-radius: 6px
+
+Industry: gray pill tag
+  background: #F3F4F6, color: #374151
+  font-size: 12px, border-radius: 6px
+  padding: 2px 8px
+
+Location: gray 13px
+
+Action column: two buttons
+"Deal Room" blue small button
+"Outreach" outlined small button
+gap: 6px
+
+Alternating row bg:
+every other row: background #FAFAFA
+
+BULK ACTION BAR:
+Shows when checkbox selected
+position: sticky, top: 56px
+background: #1E3A8A
+color: white, padding: 12px 20px
+border-radius: 12px
+"X leads selected · "
+buttons: "Open Deal Rooms" | 
+"Generate Outreach" | "Save" | "Export"
+All white outlined buttons
+
+Empty state:
+Centered in table
+Upload icon (gray 64px)
+"No leads yet" dark 18px 600
+"Import a CSV to get started" gray 14px
+"Import CSV" blue button
+
+CSV IMPORT MODAL:
+Triggered by "Import CSV" button
+Overlay: rgba(0,0,0,0.5)
+backdrop-filter: blur(4px)
+
+Modal:
+background: white, border-radius: 24px
+padding: 40px, max-width: 480px
+width: 90%, box-shadow: --shadow-lg
+
+Header: "Import Leads" 20px 700
+X close button top-right
+
+Upload zone:
+border: 2px dashed #D1D5DB
+border-radius: 16px
+padding: 48px 32px
+text-align: center
+cursor: pointer
+transition: all 0.2s
+
+Upload icon (gray 48px)
+"Drop your CSV file here" dark 16px 600
+"or click to browse" gray 14px
+"Supports CSV with: First Name, Last Name,
+Email, Title, Company, Industry, Location"
+gray 12px, margin-top: 8px
+
+Drag over state:
+border-color: --primary
+background: #EFF6FF
+
+"Download sample CSV" 
+blue link 13px below zone
+
+When file selected:
+Show filename + size
+Progress bar (blue fill, animated)
+"Analyzing X rows..."
+
+"Import & Score with AI" blue button
+"Cancel" gray link
+
+Loading state:
+Spinner + "AI is scoring your leads..."
+"This takes about X seconds"
+
+Success:
+Green checkmark
+"47 leads imported and scored!"
+"Your leads are ready in the table"
+Auto close after 2s
+
+POST to: /leads/upload-csv
+Show results in table immediately
+
+LEFT FILTER SIDEBAR:
+slides in from left when "Filters" clicked
+width: 260px, overlays content
+background: white
+border-right: 1px solid #E5E7EB
+height: 100%, padding: 20px
+
+Header: "Filters" 16px 700 + 
+"Clear all" blue link right
+X close button
+
+Sections (collapsible with arrow):
+
+SCORE
+Dual range slider (0-100)
+Current: "40 — 100"
+Preset buttons: "High" "Medium" "Low"
+
+JOB TITLE (expanded by default)
+Search: small input
+Checkboxes list (scrollable max 200px)
+Show count in gray: "CEO (23)"
+
+COMPANY SIZE
+Checkboxes with counts
+
+INDUSTRY
+Checkboxes with counts
+Show all / Show less toggle
+
+LOCATION
+Text input with suggestions
+
+EMAIL STATUS
+☐ Verified ☐ Unverified ☐ Unknown
+
+"Apply Filters" blue full width button
+"Reset All" gray link centered
+
+--- DEAL ROOM ---
+Keep existing Deal Room exactly as is.
+It already looks great.
+Just apply new design tokens:
+Update colors to match new system
+Update fonts and spacing
+Keep all functionality working.
+
+Add top breadcrumb:
+"Deal Room > Anna Schmidt" gray 13px
+
+--- ENGAGE PAGES ---
+
+EMAILS PAGE:
+Keep existing Emails page.
+Apply new design tokens.
+Make sure Resend integration works.
+
+LINKEDIN PAGE:
+Full Coming Soon overlay:
+Semi-transparent overlay on page
+Centered card:
+LinkedIn icon (48px)
+"LinkedIn Integration" dark 20px 700
+"Send LinkedIn messages and 
+connection requests directly from 
+ZarvioAI. Coming in the next update."
+gray 15px
+"Join Waitlist" blue button
+Shows underlying UI (faded) behind overlay
+
+CALLS PAGE:
+Same Coming Soon treatment.
+Phone icon
+"Call Tracking & Dialer"
+"Log calls, use AI call scripts, 
+and track outcomes. Launching soon."
+
+SEQUENCES PAGE:
+Same Coming Soon treatment.
+Shows visual sequence builder behind
+(faded: Day 0 Email → Day 3 Follow Up →
+Day 7 LinkedIn → Day 14 Final Email)
+
+--- LEAD RADAR PAGE ---
+Full page Coming Soon:
+background: dark gradient
+Radar animation (CSS):
+  Rotating sweep line
+  Concentric circles
+  Pulsing dots appearing randomly
+  All in blue/green on dark bg
+
+Centered content:
+"📡 Lead Radar" white 32px 800
+"Launching Soon" blue badge
+"ZarvioAI will monitor the internet
+24/7 for buying signals — company
+funding news, job changes, social
+posts signaling intent to buy."
+gray 16px, max-width: 480px
+
+3 feature preview cards (faded):
+"Funding Alerts" | "Job Change Signals" |
+"Intent Keywords"
+
+Email waitlist input + "Notify Me" button
+
+--- GHOST CLOSER PAGE ---
+Full page Coming Soon:
+Dark background
+Animation: waveform/audio visualization
+(CSS animated bars, like a call wave)
+
+"👻 Ghost Closer" white 32px 800
+"Your AI co-pilot for live sales calls"
+"Launching Soon" badge
+
+"Ghost Closer listens to your sales
+calls and whispers what to say next —
+objection responses, pricing suggestions,
+closing lines — all in real time."
+
+3 preview cards (faded):
+"Live Suggestions" | "Objection Handler" |
+"Close Detector"
+
+Waitlist input
+
+--- LEAD MARKETPLACE PAGE ---
+Full page Coming Soon:
+Light background (different from others)
+Shows marketplace UI (faded):
+  Grid of lead listing cards
+  Each: company logo, industry,
+  score badge, price tag
+
+Centered overlay:
+"🔄 Lead Marketplace" 32px 800
+"Turn wasted leads into income"
+"Launching Soon"
+
+"Pass leads that don't fit your 
+business to other ZarvioAI users
+and earn money automatically."
+
+3 stats (how it will work):
+"$50 avg per lead" |
+"48hr match time" |
+"10% platform fee"
+
+Waitlist input
+
+--- AI BOARD MEMBER PAGE ---
+Coming Soon with sample preview:
+
+Shows a real-looking sample report
+(faded/blurred):
+Header: "Weekly Revenue Report"
+Date: "Week of March 10, 2025"
+Stats row: Revenue, Deals, Close Rate
+Charts (placeholder)
+"Key Insights" section with 3 bullets
+
+Overlay:
+"👑 AI Board Member" 32px 800
+"Your weekly executive briefing"
+"Launching Soon"
+
+"Every Monday, receive a board-level
+analysis of your pipeline, deals,
+market opportunities, and exact
+strategy recommendations."
+
+Waitlist input
+
+--- SAVED LEADS ---
+Keep existing Saved Leads page.
+Apply new design tokens.
+Empty state matches new design:
+Bookmark icon (48px, gray)
+"No saved leads yet" 18px 600
+"Save your best prospects from
+Lead Explorer for quick access"
+"Go to Lead Explorer" blue button
+
+--- CAMPAIGNS ---
+Keep existing Campaigns page.
+Apply new design tokens.
+Add summary bar above cards:
+"2 campaigns · 20 leads · 
+31.3% avg reply rate"
+gray 13px, margin-bottom: 24px
+
+--- ANALYTICS ---
+Keep existing Analytics page.
+Apply new design tokens.
+Add AI insight card at very top.
+
+--- TEMPLATES ---
+Keep existing Templates page.
+Apply new design tokens.
+Add 3 locked preview cards:
+opacity: 0.5
+Lock icon overlay
+"Coming Soon" badge
+
+--- SETTINGS PAGE ---
+Tabs layout (left tabs, right content):
+
+Left sidebar tabs (200px):
+Each tab: flex, gap: 10px
+icon + label
+Active: blue left border
+font-size: 14px, padding: 10px 16px
+
+Tabs:
+👤 Profile
+🎯 My Service
+🔗 Integrations  
+💳 Billing
+🔔 Notifications
+🔑 API Keys
+👥 Team
+🎨 Appearance
+
+Right content (flex: 1):
+White card, border-radius: 20px
+padding: 40px
+
+--- PROFILE TAB ---
+Section: "Profile Information"
+Row: Avatar (80px circle gradient)
+     "Change Photo" blue link
+     "Remove" gray link
+Form fields (card-style):
+Full Name | text input
+Email | email input (read-only, gray)
+Company Name | text input
+Phone | tel input
+Location | text input
+Bio | textarea
+
+"Save Changes" blue button
+"Cancel" gray link
+
+--- MY SERVICE TAB ---
+"What are you selling?"
+Large textarea (prefilled from onboarding)
+"Update" button
+
+"Typical Deal Size"
+Same pill selector as onboarding
+Shows currently selected
+
+"Target Decision Makers"
+Same multi-select pills
+Shows currently selected
+
+"How ZarvioAI uses this:"
+3 gray info cards:
+"Lead Scoring" — 
+"Your service context improves 
+scoring accuracy by 40%"
+"Negotiation" — 
+"Deal sizes calibrated to your range"
+"Outreach" — 
+"Messages reference your service"
+
+"Save Preferences" blue button
+
+--- INTEGRATIONS TAB ---
+Grid of integration cards (2 cols):
+
+Each card:
+border: 1px solid #E5E7EB
+border-radius: 16px
+padding: 24px
+flex, space-between
+
+Left: logo (40px) + name + description
+Right: status badge + button
+
+Gmail:
+Logo + "Gmail"
+"Send emails directly from ZarvioAI"
+Status: "Not connected" gray
+Button: "Connect" blue
+(OAuth flow on click)
+
+HubSpot:
+Logo + "HubSpot"
+"Sync leads and deals to HubSpot CRM"
+Status: "Coming Soon" orange badge
+Button: disabled gray "Coming Soon"
+
+LinkedIn:
+"Sync connections and send messages"
+Status: "Coming Soon"
+
+Salesforce:
+"Two-way CRM sync"
+Status: "Coming Soon"
+
+Slack:
+"Get deal alerts in Slack"
+Status: "Coming Soon"
+
+Zapier:
+"Connect 5000+ apps"
+Status: "Coming Soon"
+
+--- BILLING TAB ---
+Current plan card:
+border: 2px solid --primary
+border-radius: 20px, padding: 32px
+background: rgba(37,99,235,0.03)
+
+"Free Plan" dark 20px 700
+"Current plan" blue badge
+Usage stats:
+"Leads this month: 32 / 50"
+progress bar blue
+"Deal Rooms used: 2 / 3"
+progress bar
+"Emails sent: 8 / 100"
+progress bar
+
+"Upgrade to Pro" blue gradient button
+"Unlock unlimited leads + all features"
+gray 13px
+
+Pro plan preview card:
+"$49/month" with features list
+"Start Pro Trial" button
+
+Invoice history table (if applicable):
+Date | Amount | Status | Download
+
+--- NOTIFICATIONS TAB ---
+Toggle switches (iOS style):
+blue when on, gray when off
+
+Section: "Email Notifications"
+Hot lead alert — "When a lead scores 80+" ON
+Deal alert — "When deal room opened" ON
+Weekly report — "Every Monday 9am" OFF
+Reply alert — "When prospect replies" ON
+
+Section: "In-App Notifications"
+Browser push — OFF
+Sound alerts — OFF
+
+Section: "AI Recommendations"
+Battle Plan — "Daily morning briefing" ON
+Pipeline alerts — "When deals at risk" ON
+Upsell suggestions — OFF
+
+"Save Notification Preferences" blue button
+
+--- API KEYS TAB ---
+Heading: "Developer API"
+Description: "Use ZarvioAI's API to
+integrate with your own tools"
+
+"Your API Key" section:
+Masked key display: "zv_live_••••••••••••"
+"Reveal" gray button
+"Copy" blue button
+"Regenerate" red outlined button
+
+"Created: March 10, 2025"
+"Last used: 2 hours ago"
+gray 12px
+
+Code example card:
+dark background (code block)
+Shows curl example:
+curl -X POST \
+  https://api.zarvio.ai/v1/leads \
+  -H "Authorization: Bearer YOUR_KEY"
+
+"View API Docs →" blue link
+
+Rate limits info:
+"Free: 100 requests/day"
+"Pro: 10,000 requests/day"
+
+--- TEAM TAB ---
+Full Coming Soon overlay:
+
+Team icon (48px)
+"Team Collaboration" 24px 700
+"Invite team members to your
+ZarvioAI workspace. Assign leads,
+share deal rooms, track performance."
+
+"Coming in Pro plan" orange badge
+
+Preview (faded):
+Shows team member rows with
+avatar, name, role, last active
+
+"Join Waitlist" blue button
+
+--- APPEARANCE TAB ---
+Section: "Theme"
+Two large cards side by side:
+
+Light theme card:
+Mini dashboard preview (light)
+"Light" label below
+Radio button
+Currently selected: blue border
+
+Dark theme card:
+Mini dashboard preview (dark)
+"Dark" label
+Radio button
+"Coming Soon" gray badge
+
+Section: "Sidebar Style"
+"Icon only (default)" — radio
+"Full width" — radio
+
+Section: "Density"
+"Comfortable (default)" — radio
+"Compact" — radio
+
+"Apply Changes" blue button
+
+═══════════════════════════════════════════
+PART 6 — COMING SOON PAGES
+(Ghost Closer, Lead Radar, 
+Marketplace, AI Board Member)
+Already described above in detail
+═══════════════════════════════════════════
+
+═══════════════════════════════════════════
+GLOBAL RULES
+═══════════════════════════════════════════
+
+ANIMATIONS:
+Page transition: fade in 200ms + 
+translateY(-8px → 0)
+Card hover: translateY(-4px) 200ms
+Button hover: scale(1.02) 150ms
+Modal: scale(0.95→1) + fade 200ms
+Sidebar expand: width 250ms ease
+Numbers count up on page load
+(0 → value, 800ms, easeOut)
+
+RESPONSIVE:
+Mobile (< 768px):
+  Sidebar hidden, hamburger button
+  Top bar full width
+  Tables scroll horizontally
+  Cards single column
+  Zarvio panel full screen
+
+Tablet (768-1024px):
+  Sidebar stays icon-only (no expand)
+  2 column grids where possible
+
+Desktop (> 1024px):
+  Full experience as described
+
+ERROR STATES:
+API errors: red toast notification
+  "Something went wrong. Try again."
+  Auto dismisses after 4s
+
+Loading states:
+  Skeleton screens (gray animated)
+  matching shape of real content
+  Spinner on buttons while loading
+  Button text changes: "Saving..."
+
+Empty states:
+  Icon + heading + description
+  + action button
+  Consistent across all pages
+
+TOAST NOTIFICATIONS:
+position: fixed, bottom-right
+background: dark card
+border-left: 4px solid (color by type)
+  Success: green
+  Error: red
+  Info: blue
+  Warning: orange
+padding: 14px 20px
+border-radius: 12px
+box-shadow: --shadow-lg
+Auto dismiss: 4s
+X close button
+
+PERFORMANCE:
+Lazy load images
+Debounce search inputs (300ms)
+Virtualize long lists (> 100 rows)
+Code split by route
+
+ACCESSIBILITY:
+Focus visible rings on all interactive
+Proper aria labels
+Keyboard navigation support
+Color contrast AA compliant
+
+DO NOT BREAK:
+- POST /leads/upload-csv
+- GET /prospects
+- POST /negotiate/{lead_id}
+- POST /outreach/generate/{lead_id}
+- POST /analysis/prospect/{lead_id}
+- All existing auth flows
+- All existing page navigation
+
+Pass from localStorage zarvio_profile:
+service and deal_size to every
+API call that accepts them.

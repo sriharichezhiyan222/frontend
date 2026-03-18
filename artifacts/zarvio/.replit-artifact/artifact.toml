@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "ZarvioAI"
+version = "1.0.0"
+id = "artifacts/zarvio"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 25000
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/zarvio run dev"
+
+[services.env]
+PORT = "25000"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/zarvio", "run", "build"]
+publicDir = "artifacts/zarvio/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

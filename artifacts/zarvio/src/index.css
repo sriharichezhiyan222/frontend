@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Inter', sans-serif;
+
+  /* Zarvio Specific Colors */
+  --color-zarvio-primary: #2563EB;
+  --color-zarvio-purple: #7C3AED;
+  --color-zarvio-green: #059669;
+  --color-zarvio-orange: #D97706;
+  --color-zarvio-red: #DC2626;
+  
+  --color-zarvio-dark-bg: #0A0A0F;
+  --color-zarvio-dark-surface: #111118;
+  --color-zarvio-dark-surface-2: #1A1A27;
+  --color-zarvio-dark-border: #1E1E2E;
+  --color-zarvio-dark-border-2: #2A2A3E;
+  
+  --color-zarvio-light-bg: #FAFAFA;
+  
+  --color-background: hsl(240 20% 98%);
+  --color-foreground: hsl(222 47% 11%);
+  --color-border: hsl(214 32% 91%);
+  --color-input: hsl(214 32% 91%);
+  --color-ring: #2563EB;
+
+  --color-primary: #2563EB;
+  --color-primary-foreground: #FFFFFF;
+
+  --color-card: #FFFFFF;
+  --color-card-foreground: hsl(222 47% 11%);
+
+  --color-muted: hsl(210 40% 96%);
+  --color-muted-foreground: hsl(215 16% 47%);
+
+  --shadow-glow-blue: 0 0 20px rgba(37, 99, 235, 0.4);
+  --shadow-glow-purple: 0 0 20px rgba(124, 58, 237, 0.4);
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-foreground bg-background;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400;
+  }
+  .bg-gradient-primary {
+    @apply bg-gradient-to-br from-blue-600 to-purple-600;
+  }
+  .bg-gradient-hero {
+    @apply bg-gradient-to-br from-blue-900 to-purple-900;
+  }
+  .glass-dark {
+    @apply bg-[#111118]/80 backdrop-blur-md border border-[#1E1E2E];
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full dark:bg-gray-800;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-gray-700;
+  }
+}
+
+/* Animations */
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.animate-dash {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: dash 1s ease-out forwards;
+}
+
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-radar {
+  animation: radar-sweep 2s linear infinite;
+}
+
+@keyframes waveform {
+  0% { height: 10%; }
+  50% { height: 100%; }
+  100% { height: 10%; }
+}
+.animate-waveform {
+  animation: waveform 1s ease-in-out infinite;
+}
