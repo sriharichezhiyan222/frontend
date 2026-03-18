@@ -8,6 +8,9 @@ import NotFound from "@/pages/not-found";
 import Landing from "@/pages/Landing";
 import Auth from "@/pages/Auth";
 import Onboarding from "@/pages/Onboarding";
+import About from "@/pages/About";
+import Roadmap from "@/pages/Roadmap";
+import Contact from "@/pages/Contact";
 import BattlePlan from "@/pages/dashboard/BattlePlan";
 import LeadExplorer from "@/pages/dashboard/LeadExplorer";
 import DealRoom from "@/pages/dashboard/DealRoom";
@@ -56,6 +59,11 @@ function Router() {
       <Route path="/dashboard/linkedin"><PlaceholderPage title="LinkedIn" /></Route>
       <Route path="/dashboard/calls"><PlaceholderPage title="Calls" /></Route>
       <Route path="/dashboard/sequences"><PlaceholderPage title="Sequences" /></Route>
+
+      {/* Public pages */}
+      <Route path="/about" component={About} />
+      <Route path="/roadmap" component={Roadmap} />
+      <Route path="/contact" component={Contact} />
 
       <Route component={NotFound} />
     </Switch>

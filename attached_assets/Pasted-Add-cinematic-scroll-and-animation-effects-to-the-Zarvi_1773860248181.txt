@@ -1,0 +1,440 @@
+Add cinematic scroll and animation effects to the 
+ZarvioAI landing page only.
+Do NOT change any dashboard pages.
+Do NOT change any existing content or copy.
+Only add animations and visual effects on top 
+of what already exists.
+
+Use GSAP from CDN for animations:
+https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js
+https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js
+
+═══════════════════════════════════════════
+EFFECT 1 — LOADING SCREEN
+═══════════════════════════════════════════
+Add a loading screen that shows FIRST before 
+the landing page is visible.
+
+HTML overlay div (z-index: 9999):
+position: fixed
+top: 0, left: 0
+width: 100vw, height: 100vh
+background: #0A0A0F
+display: flex
+flex-direction: column
+align-items: center
+justify-content: center
+
+ANIMATION SEQUENCE (using GSAP):
+
+Step 1 (0ms): 
+Show blue Z icon (60px, gradient background)
+Scale from 0 to 1 with ease back
+duration: 0.6s
+
+Step 2 (600ms):
+"ZarvioAI" text fades in letter by letter
+Each letter animates in with 0.05s stagger
+from opacity:0 translateY(20px)
+to opacity:1 translateY(0)
+font-size: 32px, font-weight: 800, white
+
+Step 3 (1400ms):
+Thin progress bar appears below text
+width: 200px, height: 2px
+background: rgba(255,255,255,0.1)
+Fill bar animates left to right:
+background: linear-gradient(90deg, #2563EB, #7C3AED)
+duration: 0.8s ease
+
+Step 4 (2200ms):
+"The AI Revenue Team" fades in below
+gray 14px, letter spacing 0.2em uppercase
+duration: 0.4s
+
+Step 5 (2800ms):
+Entire overlay fades out AND scales up slightly
+opacity: 1 → 0, scale: 1 → 1.05
+duration: 0.6s ease
+Then display: none
+
+Landing page content fades in simultaneously
+opacity: 0 → 1, translateY: 20px → 0
+duration: 0.8s
+
+Total loading time: ~3.4 seconds
+
+═══════════════════════════════════════════
+EFFECT 2 — CUSTOM CURSOR
+═══════════════════════════════════════════
+Replace default cursor on landing page only.
+Add CSS: body { cursor: none; }
+
+Two cursor elements (position: fixed, 
+pointer-events: none, z-index: 9998):
+
+Outer ring (40px):
+border: 1.5px solid rgba(37,99,235,0.6)
+border-radius: 50%
+transition: transform 0.15s ease,
+            width 0.2s, height 0.2s,
+            border-color 0.2s
+
+Inner dot (8px):
+background: #2563EB
+border-radius: 50%
+transition: transform 0.05s ease
+
+JS: track mousemove, move both elements
+Inner dot follows cursor exactly (fast)
+Outer ring follows with 0.1s lag (smooth)
+
+CURSOR STATES:
+Default: as described above
+
+Hover over button:
+Outer ring scales to 60px
+Fill with rgba(37,99,235,0.15)
+Inner dot disappears (opacity: 0)
+"Click" text appears inside ring (11px white)
+
+Hover over text/heading:
+Outer ring squishes to wide oval
+(width: 80px, height: 30px)
+border-color changes to purple
+
+Hover over cards:
+Outer ring scales to 80px
+Rotates slowly (continuous 360deg, 2s)
+border becomes dashed
+
+Click anywhere:
+Quick scale burst:
+outer ring scale 1 → 1.5 → 1
+duration: 0.3s
+
+═══════════════════════════════════════════
+EFFECT 3 — FULLSCREEN SECTION SNAPPING
+═══════════════════════════════════════════
+Each major section snaps to fill viewport 
+as user scrolls. Like flipping pages.
+
+Sections to snap:
+1. Hero section
+2. Features section  
+3. How it works section
+4. Flywheel section
+5. Pricing section
+
+CSS on landing page:
+html {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+}
+
+Each section:
+scroll-snap-align: start
+min-height: 100vh
+overflow: hidden
+
+Smooth scroll behavior:
+html { scroll-behavior: smooth; }
+
+Add scroll progress indicator:
+Fixed right side, vertical line
+Small dot that moves down as user scrolls
+5 dots total (one per section)
+Active dot: blue filled
+Inactive: dark outlined
+Clicking dot scrolls to that section
+
+═══════════════════════════════════════════
+EFFECT 4 — SCROLL-TRIGGERED ANIMATIONS
+═══════════════════════════════════════════
+Use GSAP ScrollTrigger for all of these.
+Each animation triggers when element 
+enters viewport (start: "top 80%").
+
+HERO SECTION:
+Badge pill: 
+  from: opacity:0 translateY(-20px)
+  to: opacity:1 translateY(0)
+  duration: 0.6s, delay: 3.5s 
+  (after loading screen)
+
+Headline line 1 ("Your AI Revenue Team."):
+  from: opacity:0 translateX(-60px)
+  to: opacity:1 translateX(0)
+  duration: 0.8s, delay: 3.7s
+
+Headline line 2 ("Always Closing."):
+  from: opacity:0 translateX(60px)
+  to: opacity:1 translateX(0)
+  duration: 0.8s, delay: 3.9s
+
+Subheadline:
+  from: opacity:0 translateY(30px)
+  to: opacity:1 translateY(0)
+  duration: 0.6s, delay: 4.2s
+
+Buttons:
+  from: opacity:0 scale(0.8)
+  to: opacity:1 scale(1)
+  duration: 0.5s, delay: 4.5s
+  stagger: 0.15s between buttons
+
+Stats bar (3 items):
+  each number counts up from 0 to value
+  using GSAP counter animation
+  stagger: 0.2s between stats
+  duration: 1.5s each
+
+FEATURES SECTION:
+Section heading:
+  from: opacity:0 translateY(40px)
+  to: opacity:1 translateY(0)
+
+Feature cards (4 cards, stagger):
+  from: opacity:0 translateY(60px) scale(0.95)
+  to: opacity:1 translateY(0) scale(1)
+  stagger: 0.15s
+  duration: 0.7s each
+
+Each card also has:
+  Hover: translateY(-8px) 
+  box-shadow grows
+  transition: 0.3s ease
+
+HOW IT WORKS SECTION:
+Step numbers ("01", "02", "03"):
+  Animate counting up: 0 → 1 → final
+  Each digit rolls like a slot machine
+  duration: 0.8s per step
+  stagger: 0.3s
+
+Step content:
+  Slides in from alternating sides:
+  Step 1: from left
+  Step 2: from right  
+  Step 3: from left
+  opacity:0 → 1
+  translateX(±80px) → 0
+  duration: 0.8s
+
+Connecting arrows between steps:
+  Draw from left to right
+  Using clip-path: inset(0 100% 0 0)
+  to clip-path: inset(0 0% 0 0)
+  duration: 0.6s
+
+FLYWHEEL SECTION:
+Background orbs animate continuously:
+  Slow rotation: 360deg, 20s, infinite, linear
+
+Section heading splits by word:
+  Each word animates in separately
+  stagger: 0.1s
+  from: opacity:0 translateY(30px) blur(10px)
+  to: opacity:1 translateY(0) blur(0)
+
+Flywheel items (4):
+  Appear in sequence with connector arrows:
+  Item 1 fades in (0.3s)
+  Arrow draws to Item 2 (0.3s)
+  Item 2 fades in (0.3s)
+  Arrow draws to Item 3 (0.3s)
+  etc.
+
+Arrow drawing effect:
+  stroke-dasharray: 100
+  stroke-dashoffset: 100 → 0
+  duration: 0.4s
+
+PRICING SECTION:
+3 cards animate in:
+  from: opacity:0 translateY(80px)
+  to: opacity:1 translateY(0)
+  stagger: 0.2s
+  
+Pro card (center, featured):
+  Also scales: 0.9 → 1.05
+  duration: 0.7s
+
+Price numbers count up:
+  $0, $49, $149
+  Count from 0
+  duration: 1s each
+
+═══════════════════════════════════════════
+EFFECT 5 — PARALLAX DEPTH LAYERS
+═══════════════════════════════════════════
+Multiple depth layers move at different 
+speeds as user scrolls.
+
+HERO background layers:
+
+Layer 1 (deepest, slowest): 
+  Grid lines background
+  Moves at 0.1x scroll speed
+  (barely moves — feels infinite)
+
+Layer 2 (middle):
+  Blue/purple glow orbs
+  Moves at 0.3x scroll speed
+  Slowly drifts opposite to scroll
+
+Layer 3 (3D ball if rendered):
+  Moves at 0.5x scroll speed
+
+Layer 4 (foreground - text):
+  Moves at 1x (normal scroll)
+
+Implementation with GSAP ScrollTrigger:
+gsap.to(".orb-1", {
+  yPercent: -30,
+  ease: "none",
+  scrollTrigger: {
+    trigger: ".hero",
+    start: "top top",
+    end: "bottom top",
+    scrub: true
+  }
+});
+
+FEATURES SECTION parallax:
+Feature cards move at slightly different
+speeds based on column:
+Left column: moves up 20px over scroll
+Right column: moves up 40px over scroll
+Creates depth between columns
+
+═══════════════════════════════════════════
+EFFECT 6 — NAVIGATION HOVER PREVIEWS
+═══════════════════════════════════════════
+Like ADM website — hover a nav link and 
+a preview card slides in.
+
+When hovering navbar links show a 
+preview panel that slides in from top:
+
+"Features" hover preview:
+Dark card (320px wide, 200px tall)
+Slides down from navbar (translateY -20px → 0)
+Shows mini preview of Deal Room UI:
+  Small mockup of the deal room screen
+  "AI Deal Room" heading
+  "Lead Radar · Ghost Closer · Marketplace"
+  as small pills
+
+"How it works" hover preview:
+Shows 3 step icons in a row
+with connecting arrows
+
+"Pricing" hover preview:
+Shows 3 pricing tiers as tiny cards
+Free · Pro · Agency
+with price tags
+
+Preview card style:
+background: rgba(17,17,24,0.95)
+border: 1px solid #2A2A3E
+border-radius: 16px
+padding: 20px
+backdrop-filter: blur(20px)
+box-shadow: 0 20px 60px rgba(0,0,0,0.5)
+position: absolute
+top: 64px (below navbar)
+left: 50% transform: translateX(-50%)
+z-index: 999
+
+Animation: 
+  opacity: 0 → 1
+  translateY: -10px → 0
+  duration: 0.2s ease
+  On mouse leave: reverse animation
+
+═══════════════════════════════════════════
+EFFECT 7 — SCROLLING TICKER
+═══════════════════════════════════════════
+Add a scrolling ticker BETWEEN hero 
+and features sections.
+
+Dark background strip (#0F0F17)
+height: 48px
+overflow: hidden
+border-top: 1px solid #1E1E2E
+border-bottom: 1px solid #1E1E2E
+
+Content scrolls left continuously:
+CSS animation: marquee, linear, infinite
+Speed: 40s for full loop
+
+Content items (repeat 3x for seamless loop):
+Each item separated by "·" in blue
+
+"🔥 Anna Schmidt closed $25K deal"
+"⚡ Michael Chang replied within 2 hours"  
+"🎯 Sarah Jenkins scored HIGH 90"
+"💰 David Miller entered Deal Room"
+"📈 Pipeline grew 40% this week"
+"🤝 5 deals closed via ZarvioAI today"
+
+Item style:
+white-space: nowrap
+font-size: 13px
+color: #9CA3AF
+margin: 0 32px
+
+Numbers/names in white: font-weight: 600
+Dollar amounts in green: color: #34D399
+
+CSS:
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-content {
+  display: flex;
+  animation: marquee 40s linear infinite;
+  width: max-content;
+}
+
+Pause on hover:
+.ticker:hover .ticker-content {
+  animation-play-state: paused;
+}
+
+═══════════════════════════════════════════
+PERFORMANCE RULES
+═══════════════════════════════════════════
+- All animations use transform and opacity only
+  (GPU accelerated — no layout thrashing)
+- will-change: transform on animated elements
+- Respect prefers-reduced-motion:
+  @media (prefers-reduced-motion: reduce) {
+    all animations disabled
+    loading screen skips immediately
+    cursor reverts to default
+  }
+- GSAP loaded from CDN, initialised after DOM ready
+- ScrollTrigger.refresh() called after fonts load
+- Loading screen shows for min 2.5s even on fast 
+  connections (brand moment)
+- Cursor only active on desktop (> 1024px)
+  Hidden on mobile/tablet
+- Section snapping disabled on mobile
+  (normal scroll on < 768px)
+- Ticker runs on all screen sizes
+
+═══════════════════════════════════════════
+DO NOT TOUCH
+═══════════════════════════════════════════
+- Any dashboard page
+- Any API connections
+- Login/signup pages
+- Onboarding flow
+- Any existing landing page content or copy
+- Pricing amounts
+- Button links
+Only ADD animation layer on top of 
+existing landing page.

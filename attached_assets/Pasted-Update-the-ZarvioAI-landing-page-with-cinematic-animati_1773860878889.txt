@@ -1,0 +1,992 @@
+Update the ZarvioAI landing page with cinematic 
+animations AND much more detailed content.
+Do NOT change dashboard pages.
+Do NOT change existing functionality.
+Add animations on top + expand all content sections.
+
+Load these libraries in index.html head:
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+═══════════════════════════════════════════
+SECTION 1 — LOADING SCREEN
+═══════════════════════════════════════════
+Full screen overlay before page reveals.
+position: fixed, z-index: 9999
+background: #0A0A0F
+width: 100vw, height: 100vh
+display: flex, flex-direction: column
+align-items: center, justify-content: center
+
+Animation sequence:
+0ms: Z icon scales in (0 → 1, ease back, 0.6s)
+600ms: "ZarvioAI" types in letter by letter
+  each letter: opacity 0→1, translateY 20→0
+  stagger: 0.05s, white 32px 800
+1400ms: Progress bar fills left to right
+  gradient blue to purple, 200px wide, 2px tall
+  duration: 0.8s
+2200ms: "The AI Revenue Team" fades in
+  gray 13px uppercase letter-spacing 0.2em
+2800ms: Overlay fades out + scales up slightly
+  opacity 1→0, scale 1→1.05, duration 0.6s
+  then remove from DOM
+
+Page content fades in simultaneously:
+opacity 0→1, translateY 20→0, duration 0.8s
+
+═══════════════════════════════════════════
+SECTION 2 — CUSTOM CURSOR (desktop only)
+═══════════════════════════════════════════
+cursor: none on landing page body
+
+Two elements (position fixed, 
+pointer-events: none, z-index: 9998):
+
+Outer ring (40px circle):
+border: 1.5px solid rgba(37,99,235,0.6)
+border-radius: 50%
+transition: all 0.15s ease
+
+Inner dot (8px):
+background: #2563EB
+border-radius: 50%
+transition: all 0.05s ease
+
+Inner dot follows cursor exactly.
+Outer ring follows with slight lag.
+
+States:
+Hover button: ring expands to 60px,
+  fills rgba(37,99,235,0.15)
+  "Click" text appears in ring center
+Hover text: ring squishes to oval
+Hover card: ring scales to 80px,
+  border becomes dashed, slow rotation
+Click: ring burst scale 1→1.5→1, 0.3s
+
+═══════════════════════════════════════════
+SECTION 3 — NAVBAR
+═══════════════════════════════════════════
+Keep existing navbar.
+Add navigation hover PREVIEW CARDS.
+
+When hovering each nav link a preview 
+card slides down from navbar:
+
+position: absolute
+top: 64px
+background: rgba(17,17,24,0.97)
+border: 1px solid #2A2A3E
+border-radius: 16px
+padding: 24px
+backdrop-filter: blur(20px)
+box-shadow: 0 20px 60px rgba(0,0,0,0.6)
+min-width: 280px
+animation: opacity 0→1, translateY -10→0
+duration: 0.2s ease
+
+"Features" preview card:
+Title: "What ZarvioAI does" white 14px 600
+4 items with colored dots:
+● "Lead Radar — finds buyers automatically"
+● "AI Deal Room — closes deals for you"  
+● "Ghost Closer — live call co-pilot"
+● "Lead Marketplace — sell unused leads"
+Bottom: "All features →" blue link
+
+"How it works" preview:
+Title: "3 steps to close more deals"
+Step 1: Upload → Step 2: Strategy → Step 3: Close
+Each with icon and one line description
+
+"Pricing" preview:
+3 tier pills: Free · Pro $49 · Agency $149
+"Start free, no card needed" gray 12px
+
+═══════════════════════════════════════════
+SECTION 4 — HERO (expanded content)
+═══════════════════════════════════════════
+Keep existing hero design.
+Add scroll snap: scroll-snap-align: start
+min-height: 100vh
+
+GSAP entrance animations (after loader):
+Badge: opacity 0→1, translateY -20→0, delay 3.5s
+Line 1: opacity 0→1, translateX -60→0, delay 3.7s
+Line 2: opacity 0→1, translateX 60→0, delay 3.9s
+Subhead: opacity 0→1, translateY 30→0, delay 4.1s
+Buttons: opacity 0→1, scale 0.8→1, delay 4.3s,
+  stagger 0.15s
+Stats: count up from 0, delay 4.6s
+
+Add BELOW the existing stats bar:
+A "trusted by" section:
+"Trusted by founders at" gray 12px centered
+Scrolling logo ticker (CSS marquee):
+Show company type pills scrolling:
+"SaaS Startups · Consulting Agencies · 
+Fintech Companies · IT Services · 
+Marketing Agencies · E-commerce Brands ·
+Healthcare Tech · AI Companies ·"
+Each pill: dark border, gray text
+Speed: 30s loop, pause on hover
+
+═══════════════════════════════════════════
+SECTION 5 — SCROLLING TICKER
+═══════════════════════════════════════════
+Between hero and features.
+Dark strip, height 48px
+overflow hidden
+border top and bottom: 1px solid #1E1E2E
+
+Content scrolls left, 40s loop:
+"🔥 Anna Schmidt just closed $25K" ·
+"⚡ Michael Chang replied in 2 hours" ·
+"🎯 Sarah Jenkins scored HIGH 90" ·
+"💰 5 deals closed via ZarvioAI today" ·
+"📈 Pipeline up 40% this week" ·
+"🤝 David Miller entered Deal Room" ·
+Pause on hover.
+Numbers/amounts in white bold.
+Amounts in green #34D399.
+
+═══════════════════════════════════════════
+SECTION 6 — FEATURES (fully detailed)
+═══════════════════════════════════════════
+scroll-snap-align: start
+min-height: 100vh
+background: #0F0F17
+padding: 100px 0
+
+Keep existing section heading.
+
+Replace the 4 basic feature cards with 
+EXPANDED detailed cards:
+
+Each card:
+background: rgba(255,255,255,0.02)
+border: 1px solid rgba(255,255,255,0.06)
+border-radius: 20px
+padding: 36px
+hover: border-color rgba(37,99,235,0.4)
+       translateY -6px
+       box-shadow: 0 20px 60px rgba(37,99,235,0.1)
+
+CARD 1 — LEAD RADAR:
+Top: radar icon + "Coming Soon" orange badge
+Title: "Lead Radar" white 22px 700
+Subtitle: "Never miss a buying signal again"
+blue 14px, margin-bottom: 16px
+
+Full description:
+"Most sales teams waste 80% of their time 
+contacting people who aren't ready to buy. 
+Lead Radar changes this completely."
+gray 14px, line-height 1.7
+
+What it does (bullet list with blue dots):
+- Monitors LinkedIn, news, and job boards 24/7
+- Detects funding announcements instantly
+- Alerts you when a company hires a new VP
+- Flags when prospects post about pain points
+- Tracks competitor complaints in real time
+
+Example alert card (dark, inside card):
+background: rgba(37,99,235,0.08)
+border: 1px solid rgba(37,99,235,0.15)
+border-radius: 12px, padding: 14px
+"📡 New signal detected"
+"TechCorp just raised Series B — $12M"
+"CTO is actively hiring sales tools"
+"Recommended action: Contact now"
+green badge: "High intent"
+
+Bottom stat: "Catch buyers 3x earlier
+than competitors" — green 13px
+
+CARD 2 — AI DEAL ROOM:
+Top: handshake icon + "Live Now" green badge
+Title: "AI Deal Room" white 22px 700
+Subtitle: "Your complete deal-closing command center"
+green 14px
+
+Full description:
+"Stop going into deals blind. The AI Deal Room 
+gives you a complete intelligence brief on 
+every prospect before you say a single word."
+gray 14px
+
+What it does:
+- Predicts exact deal size based on company data
+- Generates first offer and walk-away price
+- Lists every objection they will raise
+- Tells you exactly how to overcome each one
+- Writes your opening pitch line
+- Shows competitor weaknesses to exploit
+- Tracks deal health score in real time
+
+Example deal brief (inside card):
+"Anna Schmidt · CEO · SkyLayer Consulting"
+"Deal size: $20K-$30K · Health: 92%"
+"Top objection: Implementation time"
+"How to win: Offer phased rollout"
+green "Open Deal Room →" button
+
+Bottom stat: "Users close 3x more deals
+using AI Deal Room" — green 13px
+
+CARD 3 — GHOST CLOSER:
+Top: ghost icon + "Coming Soon" orange badge
+Title: "Ghost Closer" white 22px 700
+Subtitle: "A senior closer whispering in your ear"
+blue 14px
+
+Full description:
+"What if you had a world-class sales coach 
+listening to every call and telling you exactly 
+what to say in real time? That's Ghost Closer."
+gray 14px
+
+What it does:
+- Listens to your live sales call in real time
+- When prospect raises an objection it
+  instantly suggests the perfect response
+- Detects buying signals in their voice
+- Alerts you when to go for the close
+- Shows competitor comparisons on screen
+- Calculates win probability live during call
+- Drafts follow up email as you speak
+
+Example live session (inside card):
+background: rgba(124,58,237,0.08)
+border: 1px solid rgba(124,58,237,0.15)
+"👻 Ghost Closer — Live"
+Prospect said: "We're already using Apollo..."
+AI suggests: "Perfect timing — Apollo just 
+cut their data accuracy by 40% last quarter.
+Our verified data is 3x more accurate.
+Want me to show you a quick comparison?"
+purple badge: "Objection handled"
+
+Bottom stat: "Average close rate jumps
+from 20% to 60% with Ghost Closer"
+
+CARD 4 — LEAD MARKETPLACE:
+Top: arrows icon + "Coming Soon" orange badge
+Title: "Lead Marketplace" white 22px 700
+Subtitle: "Turn every lead into money — even useless ones"
+purple 14px
+
+Full description:
+"You spend hours finding leads. Some fit your 
+business. Many don't. Right now those wasted 
+leads make you $0. The marketplace changes that."
+gray 14px
+
+What it does:
+- AI detects when a lead doesn't fit your business
+- Automatically lists it in the ZarvioAI marketplace
+- Other users who sell to that type buy it
+- You earn money passively while you sleep
+- Buyers get perfect pre-scored leads instantly
+- ZarvioAI takes a small 10% platform fee
+- Build a second income stream from day one
+
+How the loop works (visual inside card):
+4 small items in a row with arrows:
+You find lead → Doesn't fit →
+Listed in marketplace → 
+Another user pays you → You earn
+
+Bottom stats row:
+"$50 avg per lead" · "48hr match" · "10% fee"
+
+SCROLL ANIMATION for cards:
+Cards animate in with stagger:
+from: opacity:0 translateY:60px scale:0.95
+to: opacity:1 translateY:0 scale:1
+stagger: 0.15s, duration: 0.7s
+ScrollTrigger: start "top 75%"
+
+═══════════════════════════════════════════
+SECTION 7 — SOCIAL PROOF BAR
+═══════════════════════════════════════════
+New section between Features and How it Works.
+background: #0A0A0F
+padding: 80px 0
+border-top: 1px solid #1E1E2E
+
+Centered heading:
+"What founders say about ZarvioAI"
+white 36px 700
+
+3 testimonial cards (grid 3 cols):
+Each card:
+background: rgba(255,255,255,0.03)
+border: 1px solid rgba(255,255,255,0.06)
+border-radius: 16px
+padding: 28px
+
+Stars: ⭐⭐⭐⭐⭐ (5 stars, yellow)
+
+Quote (white 15px, line-height 1.7,
+italic, margin-bottom 20px):
+
+Card 1:
+"ZarvioAI found me 3 high-intent prospects 
+in the first hour. I closed one of them for 
+$18K the same week. This thing is insane."
+Name: "James K." gray 13px
+Role: "Founder, DevFlow Agency" gray 12px
+
+Card 2:
+"I used to spend 4 hours a day on outreach.
+Now I spend 20 minutes. ZarvioAI writes 
+better emails than I ever could."
+Name: "Priya S." 
+Role: "VP Sales, TechScale"
+
+Card 3:
+"The Deal Room told me exactly what my 
+prospect would object to. I was prepared 
+for everything. Closed a $35K deal."
+Name: "Marcus R."
+Role: "CEO, CloudBridge"
+
+GSAP: cards slide up on scroll, stagger 0.2s
+
+═══════════════════════════════════════════
+SECTION 8 — HOW IT WORKS (full page)
+═══════════════════════════════════════════
+scroll-snap-align: start
+min-height: 100vh
+background: #0A0A0F
+padding: 100px 0
+
+Keep existing 3-step structure.
+Expand each step with much more detail:
+
+Top:
+"HOW IT WORKS" blue 11px uppercase label
+"Zero to closed deal" white 48px 800
+"in under 60 minutes." gradient 48px 800
+gray subheading: "Upload your leads at 9am.
+Have a negotiation strategy by 9:05.
+Close the deal by lunch."
+margin-bottom: 80px
+
+3 STEPS (full detail):
+
+STEP 01 — UPLOAD YOUR LEADS:
+Large "01" gradient number (80px)
+Icon: ⬆ in circle
+Title: "Upload Your Leads" white 24px 700
+
+Main description:
+"It starts with a simple CSV upload.
+Drop in your prospect list — names, companies,
+emails, titles — and ZarvioAI immediately
+gets to work scoring every single one."
+
+What happens automatically:
+Row with checkmarks:
+✓ AI reads every lead's title and company
+✓ Scores each one from 0-100 for deal potential
+✓ Ranks them highest opportunity first
+✓ Identifies decision makers vs gatekeepers
+✓ Flags leads with corporate email domains
+✓ Estimates company size and budget range
+
+Example result preview (dark card):
+"47 leads analyzed in 8 seconds"
+Top lead: Anna Schmidt · CEO · Score: 90
+"AI says: Contact her first. Decision maker
+with budget. High close probability."
+
+Time: "Takes 30 seconds" — green badge
+
+STEP 02 — AI BUILDS YOUR STRATEGY:
+Large "02" purple gradient
+Icon: ⚡
+Title: "AI Builds Your Complete Strategy"
+
+Main description:
+"For every lead, ZarvioAI generates a 
+complete intelligence brief. Not just a 
+score — a full game plan for closing the deal."
+
+What AI generates:
+✓ Exact deal size prediction ($20K-$30K)
+✓ Recommended first offer price
+✓ Walk-away price — never undersell again
+✓ Top 3 objections they will raise
+✓ Word-for-word responses to each objection
+✓ Competitor weaknesses to highlight
+✓ ROI calculation for their specific situation
+✓ Personalised cold email + LinkedIn message
+✓ Follow up sequence (3 touchpoints)
+✓ Best time to contact based on their behavior
+
+Example output card:
+"Strategy for Anna Schmidt"
+Deal range: $20K-$30K
+First offer: $25,000
+"She will say: Too expensive"
+"You say: Based on your team size of 50,
+you'll recover this cost in 6 weeks from
+deals you're currently missing."
+
+Time: "Generated in 4 seconds" — green badge
+
+STEP 03 — CLOSE WITH CONFIDENCE:
+Large "03" green gradient  
+Icon: 🏆
+Title: "Enter the Deal Room and Close"
+
+Main description:
+"Armed with your complete AI strategy,
+open the Deal Room and execute. Every
+question they ask, every objection they
+raise — you're already prepared."
+
+What happens in the Deal Room:
+✓ Full deal intelligence on one screen
+✓ Live deal health score (updates in real time)
+✓ One-click outreach — email or LinkedIn
+✓ AI reply suggestions for their responses
+✓ Ghost Closer ready for live call support
+✓ Close button when deal is agreed
+✓ Auto-generated follow up after close
+
+Example close moment:
+"Anna replied: This looks great.
+Can we start next Monday?"
+"AI says: Strike now. Reply within 1 hour.
+Use the acceptance template I've prepared."
+Big green button: "Accept $25K Deal ✓"
+
+Time: "Average time to close: 2.3 days"
+vs "Industry average: 3-4 weeks" — green
+
+Connecting elements between steps:
+Animated dashed line connecting 01 → 02 → 03
+Draws itself as user scrolls
+Small animated dot moves along the line
+
+GSAP animations:
+Step numbers slot-machine roll in
+Content slides from alternating sides
+Line draws with stroke-dashoffset
+
+═══════════════════════════════════════════
+SECTION 9 — FLYWHEEL (fully explained)
+═══════════════════════════════════════════
+scroll-snap-align: start
+min-height: 100vh
+background: #0F0F17
+padding: 100px 0
+
+Top:
+"THE ZARVIOAI FLYWHEEL" blue uppercase
+"The more you use it," white 48px 800
+"the more powerful it gets." gradient 48px 800
+
+Gray subheading (18px, max-width 600px):
+"ZarvioAI isn't just a tool — it's a 
+compounding system. Every action feeds 
+the next. Every user makes the platform 
+smarter for everyone."
+
+4 FLYWHEEL STAGES (full detail):
+Display as large horizontal cards
+(full width, stacked vertically on mobile)
+
+STAGE 1 — FIND:
+Large "01" + radar icon + blue accent
+Title: "Find the Right People at the Right Time"
+white 28px 700
+
+Full explanation:
+"Traditional prospecting is a numbers game — 
+blast 1000 emails and hope 2% reply. 
+ZarvioAI changes the math entirely.
+
+Lead Radar monitors buying signals 24/7.
+When a company raises funding, hires aggressively,
+or their CTO posts about a problem you solve —
+you know before anyone else.
+
+Your Lead Explorer finds and scores prospects
+instantly. Not random contacts — people with 
+real intent to buy right now."
+
+Stats row:
+"10x" + "faster than manual prospecting"
+"3x" + "more accurate targeting"  
+"90%" + "reduction in wasted outreach"
+
+Visual: animated radar sweep CSS animation
+
+Connects to → Stage 2 with animated arrow
+
+STAGE 2 — CLOSE:
+Large "02" + handshake icon + purple accent
+Title: "Close Every Deal You Should Win"
+
+Full explanation:
+"Most deals are lost not because the product
+is wrong — but because the salesperson 
+didn't know what to say at the right moment.
+
+The AI Deal Room eliminates this completely.
+Before you contact anyone, you have their
+objections, the right price, and word-for-word
+responses to every pushback.
+
+Ghost Closer (coming soon) takes this further.
+During live calls, AI listens and whispers
+suggestions in real time. Like having a
+$300/hour sales coach on every single call."
+
+Stats row:
+"3x" + "higher close rate"
+"67%" + "faster deal cycles"
+"$0" + "cost per AI recommendation"
+
+Visual: animated deal room mockup thumbnail
+
+STAGE 3 — EARN:
+Large "03" + marketplace icon + green accent  
+Title: "Make Money from Every Lead — Even Bad Ones"
+
+Full explanation:
+"Here's what no other sales tool does:
+ZarvioAI turns your wasted leads into income.
+
+Every prospect that doesn't fit your business
+is someone else's perfect customer.
+The Lead Marketplace connects you automatically.
+
+You upload 100 leads. 60 are perfect for you.
+The other 40? Listed in the marketplace.
+Other ZarvioAI users buy them.
+You earn $50 per lead on average.
+That's $2,000 from leads you would have deleted.
+
+The platform gets more valuable as more users
+join — more buyers, more sellers, better matches,
+faster income for everyone."
+
+Stats row:
+"$50" + "average lead value in marketplace"
+"48hrs" + "average time to match and sell"
+"$2K+" + "monthly passive income potential"
+
+Visual: marketplace card mockup with price tags
+
+STAGE 4 — GROW:
+Large "04" + rocket icon + orange accent
+Title: "Build a Business That Runs Itself"
+
+Full explanation:
+"ZarvioAI learns from every interaction.
+The more you use it, the smarter it gets
+about your specific business, your prospects,
+and what closes deals in your market.
+
+The AI Board Member (coming soon) delivers
+weekly executive-level reports. Not vanity
+metrics — actionable intelligence:
+Which segments close fastest. When to raise
+prices. Which markets to expand into next.
+What your competitors are doing wrong.
+
+One operator. Full agency-level output.
+This is how a solo founder competes with
+a 20-person sales team and wins."
+
+Stats row:
+"1" + "person replaces a full sales team"
+"80%" + "gross margin on AI-delivered services"
+"∞" + "scale without hiring"
+
+LOOP INDICATOR:
+Below all 4 stages show:
+A circular arrow with text:
+"Each stage feeds the next.
+The flywheel spins faster every day."
+blue 14px, centered
+
+GSAP: Each stage slides in from sides
+as user scrolls to it. Stagger 0.3s.
+Numbers count up when visible.
+
+═══════════════════════════════════════════
+SECTION 10 — COMPARISON TABLE
+═══════════════════════════════════════════
+New section. background: #0A0A0F
+padding: 100px 0
+
+"HOW WE COMPARE" blue uppercase
+"ZarvioAI vs. the old way" white 40px 800
+
+Comparison table:
+max-width: 900px, margin: 0 auto
+border-radius: 20px, overflow: hidden
+
+Header row:
+Feature | Without ZarvioAI | With ZarvioAI
+
+Rows (alternating dark bg):
+Finding leads | Manual research 4hrs/day | 
+  Automated, instant ✓ green
+
+Knowing who to call first | 
+  Guessing based on gut | 
+  AI ranked by close probability ✓
+
+Deal size prediction | 
+  Random number you make up |
+  AI calculated from company data ✓
+
+Handling objections | 
+  Wing it and hope |
+  Pre-prepared word-for-word responses ✓
+
+Writing outreach | 
+  1 hour per email |
+  AI personalised in 4 seconds ✓
+
+Live call support | 
+  You're on your own |
+  Ghost Closer whispers suggestions ✓
+
+Wasted leads | 
+  Deleted, worth $0 |
+  Sold in marketplace, earn $50 each ✓
+
+Growth strategy | 
+  Guesswork |
+  AI Board Member weekly report ✓
+
+Cost | 
+  $30K+/month for full team |
+  From $0/month ✓ green bold
+
+ZarvioAI column header:
+background: linear-gradient(135deg,
+  rgba(37,99,235,0.15), rgba(124,58,237,0.15))
+color: white
+
+"Without" column: red X icons
+"With ZarvioAI" column: green ✓ icons
+
+GSAP: table rows slide in one by one
+stagger: 0.1s, from translateX -30px
+
+═══════════════════════════════════════════
+SECTION 11 — PRICING (enhanced)
+═══════════════════════════════════════════
+scroll-snap-align: start
+min-height: 100vh
+Keep existing 3 pricing cards.
+Add MUCH more detail to each card.
+
+Above cards add:
+Toggle: "Monthly · Annually (save 20%)"
+When Annual selected: prices update:
+  Pro: $49 → $39/month
+  Agency: $149 → $119/month
+  "Billed annually" gray note appears
+
+FREE CARD — expand features:
+"Perfect for solo founders getting started"
+gray 13px italic, margin-bottom 16px
+
+Features (with checkmarks):
+✓ 50 leads per month
+✓ AI Deal Room (3 per month)
+✓ Lead scoring and ranking
+✓ Basic outreach generator
+✓ Analytics dashboard
+✓ CSV import
+✓ Community support
+
+"What's NOT included" (small gray text):
+✗ Unlimited leads
+✗ Email sending
+✗ Lead Marketplace access
+✗ AI Board Member reports
+
+PRO CARD — expand features:
+"For founders serious about closing deals"
+gray 13px italic
+
+"Everything in Free, plus:"
+✓ Unlimited leads — no caps ever
+✓ Unlimited AI Deal Rooms
+✓ Email sending via Resend
+✓ Advanced analytics + insights
+✓ Full outreach generator
+✓ Lead Marketplace access (sell & buy)
+✓ AI onboarding personalisation
+✓ Priority email support (4hr response)
+✓ Early access to Ghost Closer beta
+✓ Early access to Lead Radar beta
+
+"Most popular for agencies and consultants"
+green 12px
+
+AGENCY CARD — expand:
+"For teams and agencies scaling fast"
+gray 13px italic
+
+"Everything in Pro, plus:"
+✓ AI Board Member weekly reports
+✓ White label — your brand, your domain
+✓ 5 team member seats
+✓ API access (10K requests/day)
+✓ Dedicated account manager
+✓ Custom integrations on request
+✓ Ghost Closer — full access
+✓ Lead Radar — full access
+✓ Quarterly strategy call with ZarvioAI team
+
+Below pricing cards:
+FAQ section (accordion):
+5 questions that animate open/close:
+
+Q: "Is there really a free plan?"
+A: "Yes. Free forever. 50 leads/month,
+3 Deal Rooms, basic analytics. No credit 
+card required to start."
+
+Q: "How does the Lead Marketplace work?"
+A: "When ZarvioAI detects a lead doesn't 
+match your business profile, it offers to 
+list it. Other users see it and can purchase.
+You earn money, they get a great lead.
+ZarvioAI takes a 10% platform fee."
+
+Q: "What makes this different from Apollo?"
+A: "Apollo finds and contacts leads. 
+ZarvioAI closes them. We give you deal 
+intelligence, negotiation strategy, and 
+live call support that Apollo doesn't touch.
+Plus the marketplace — completely unique."
+
+Q: "Do I need technical skills?"
+A: "None. If you can upload a spreadsheet 
+and click buttons, you can use ZarvioAI 
+in full. Setup takes under 5 minutes."
+
+Q: "What happens to my data?"
+A: "Your lead data is yours. We never share
+it, sell it, or use it to train AI models
+without explicit consent. Enterprise-grade
+encryption on everything."
+
+═══════════════════════════════════════════
+SECTION 12 — NEW PAGES (separate routes)
+═══════════════════════════════════════════
+
+ADD ROUTE: /how-it-works
+Full page expanding on the 3 steps.
+Dark design matching landing page.
+Add a 4th section: "Real example walkthrough"
+Show Anna Schmidt from upload to close.
+Timeline format showing exact timestamps:
+9:00am — CSV uploaded (47 leads)
+9:01am — All leads scored by AI
+9:02am — Anna Schmidt identified as top lead
+9:05am — Full deal strategy generated
+9:10am — Personalised email sent
+9:47am — Anna replied
+10:15am — Deal Room opened
+Next day — Deal closed at $25K
+
+ADD ROUTE: /about
+ZarvioAI mission page. Dark design.
+Sections:
+"Why we built this" — 
+  "Every founder deserves a world-class 
+  sales team. Most can't afford one.
+  We built the AI version."
+"Our mission" —
+  "Make enterprise-grade sales intelligence
+  available to every business on earth.
+  Free to start. Powerful at scale."
+"The team" —
+  Founder card with avatar placeholder
+"Our values" — 4 value cards:
+  Results over features
+  Honest AI (no hallucinations in deal data)  
+  Founder first
+  Free by default
+
+ADD ROUTE: /roadmap
+Public product roadmap. Dark design.
+4 columns: Shipped · Building · Next · Future
+
+SHIPPED (green):
+✓ Lead scoring engine
+✓ AI Deal Room
+✓ Outreach generator
+✓ CSV import
+✓ Analytics dashboard
+✓ Email sending (Resend)
+✓ Battle Plan homepage
+
+BUILDING NOW (blue, animated pulse):
+⚡ Lead Radar (Q2 2025)
+⚡ Ghost Closer beta (Q2 2025)
+⚡ Google Sign In (this week)
+⚡ Advanced filters in Lead Explorer
+
+NEXT UP (purple):
+○ Lead Marketplace
+○ AI Board Member reports
+○ HubSpot + Salesforce sync
+○ Mobile app (iOS)
+○ Team collaboration
+
+FUTURE (gray):
+○ Voice AI for cold calling
+○ Video outreach AI
+○ Predictive revenue forecasting
+○ White label platform
+○ ZarvioAI API (public)
+
+ADD ROUTE: /pricing
+Standalone pricing page.
+Same content as pricing section
+but as full page with more detail.
+Add comparison table here too.
+
+ADD ROUTE: /contact
+Simple dark contact page.
+Email: hello@zarvio.ai
+"For sales questions" / 
+"For support" / "For press"
+Simple form: Name, Email, Message
+"Send Message" blue button
+
+UPDATE NAVBAR:
+Add these links:
+Features (already there)
+How it works → /how-it-works  
+Pricing → /pricing
+About → /about
+Roadmap → /roadmap
+
+Keep: Sign in + Get Started Free
+
+═══════════════════════════════════════════
+SECTION 13 — GOOGLE SIGN IN
+═══════════════════════════════════════════
+Add Google Sign In to auth page.
+
+Above the email/password form add:
+
+"Continue with Google" button:
+Full width, white background
+border: 1px solid #E5E7EB
+border-radius: 999px
+padding: 12px 24px
+display: flex, align-items: center
+gap: 12px, justify-content: center
+font-size: 15px, color: #111827
+hover: background: #F9FAFB
+
+Google icon (SVG, 20px):
+<svg viewBox="0 0 24 24" width="20" height="20">
+  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+</svg>
+
+"Continue with Google"
+
+Divider between Google button and form:
+"or continue with email" 
+gray 13px with lines on sides
+
+For actual Google OAuth:
+Install: npm install @react-oauth/google
+Wrap app in GoogleOAuthProvider
+clientId from Google Cloud Console
+
+In .env add:
+VITE_GOOGLE_CLIENT_ID=your_client_id
+
+On success: redirect to /dashboard
+On new user: redirect to /onboarding
+
+If Google Cloud Console setup is complex
+for now: show the button UI but on click
+show toast: "Google Sign In coming very soon!
+Use email signup for now."
+
+═══════════════════════════════════════════
+SECTION 14 — PARALLAX + SCROLL SNAP
+═══════════════════════════════════════════
+Apply scroll snap to all major sections:
+html { scroll-snap-type: y mandatory; }
+Each section: scroll-snap-align: start;
+             min-height: 100vh;
+
+Scroll progress dots (fixed right side):
+7 dots for 7 sections
+Active: filled blue
+Inactive: dark outlined
+Clicking scrolls to section
+
+Parallax layers (GSAP ScrollTrigger scrub):
+Orb 1 (hero): moves at 0.3x scroll speed
+Orb 2 (hero): moves at -0.2x (opposite)
+Grid lines: moves at 0.1x (barely moves)
+Hero text: moves at 1x (normal)
+
+This creates cinematic depth as user scrolls.
+
+═══════════════════════════════════════════
+PERFORMANCE + ACCESSIBILITY
+═══════════════════════════════════════════
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; 
+      transition: none !important; }
+  loading screen: hide immediately
+  cursor: revert to default
+}
+
+Mobile (< 768px):
+  cursor effects disabled
+  scroll snap disabled (normal scroll)
+  loading screen: 1.5s max
+  parallax disabled
+
+Tablet (768-1024px):
+  cursor disabled
+  parallax at 50% intensity
+
+GSAP registered plugins:
+gsap.registerPlugin(ScrollTrigger);
+
+ScrollTrigger.refresh() after:
+  fonts loaded
+  images loaded
+  loading screen dismissed
+
+═══════════════════════════════════════════
+DO NOT TOUCH
+═══════════════════════════════════════════
+All dashboard pages
+All API connections
+All backend code
+Existing auth logic
+Existing pricing amounts
+Existing feature names
+Only ADD to landing page
+Only ADD new routes
