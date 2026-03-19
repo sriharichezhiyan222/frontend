@@ -11,7 +11,7 @@ import Onboarding from "@/pages/Onboarding";
 import About from "@/pages/About";
 import Roadmap from "@/pages/Roadmap";
 import Contact from "@/pages/Contact";
-import BattlePlan from "@/pages/dashboard/BattlePlan";
+import CommandCenter from "@/pages/dashboard/CommandCenter";
 import LeadExplorer from "@/pages/dashboard/LeadExplorer";
 import DealRoom from "@/pages/dashboard/DealRoom";
 import Emails from "@/pages/dashboard/Emails";
@@ -21,7 +21,6 @@ import { DashboardLayout } from "@/components/layout/DashboardLayout";
 
 const queryClient = new QueryClient();
 
-// Placeholder for generic dashboard pages
 function PlaceholderPage({ title }: { title: string }) {
   return (
     <DashboardLayout>
@@ -37,20 +36,20 @@ function Router() {
       <Route path="/" component={Landing} />
       <Route path="/auth" component={Auth} />
       <Route path="/onboarding" component={Onboarding} />
-      
+
       {/* Dashboard Routes */}
-      <Route path="/dashboard" component={BattlePlan} />
+      <Route path="/dashboard" component={CommandCenter} />
       <Route path="/dashboard/leads" component={LeadExplorer} />
       <Route path="/dashboard/deal-room" component={DealRoom} />
       <Route path="/dashboard/emails" component={Emails} />
       <Route path="/dashboard/settings" component={Settings} />
-      
+
       {/* Coming Soon Routes */}
       <Route path="/dashboard/lead-radar" component={LeadRadar} />
       <Route path="/dashboard/ghost-closer" component={GhostCloser} />
       <Route path="/dashboard/marketplace" component={Marketplace} />
       <Route path="/dashboard/ai-board-member" component={AIBoardMember} />
-      
+
       {/* Additional Stubs */}
       <Route path="/dashboard/campaigns"><PlaceholderPage title="Campaigns" /></Route>
       <Route path="/dashboard/analytics"><PlaceholderPage title="Analytics" /></Route>

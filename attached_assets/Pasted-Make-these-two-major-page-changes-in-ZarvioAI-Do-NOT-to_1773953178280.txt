@@ -1,0 +1,526 @@
+Make these two major page changes in ZarvioAI.
+Do NOT touch any other pages.
+Do NOT break any existing API connections.
+
+═══════════════════════════════════════════
+CHANGE 1 — RENAME BATTLE PLAN → COMMAND CENTER
+═══════════════════════════════════════════
+Find every reference to "Battle Plan" in:
+- Sidebar navigation
+- Page title
+- Route (/battle-plan → /command-center)
+- Any heading or text on the page
+
+Replace all with "Command Center"
+Update the sidebar icon to a grid/dashboard icon
+
+═══════════════════════════════════════════
+CHANGE 2 — COMMAND CENTER PAGE REDESIGN
+═══════════════════════════════════════════
+Full redesign of the Command Center page.
+Background: #F8F9FA
+Font: -apple-system, system-ui, sans-serif
+
+--- TOP BAR ---
+Left:
+"Command Center" — 20px 700 #111827 
+  letter-spacing: -0.3px
+Below: green pulsing dot + 
+"[Today's date] · Zarvio is watching 
+your pipeline" — 12px #6B7280
+
+Right:
+"5 hot leads" — green pill
+"3 follow ups due" — orange pill
+"+ Add Leads" button — blue gradient
+
+--- ZARVIO DAILY BRIEF ---
+White card, border-left: 3px solid #2563EB
+padding: 14px 16px
+margin-bottom: 16px
+
+Header: Zarvio avatar (20px gradient circle) 
++ "Zarvio · today's brief" 12px 500
+
+Load real data from GET /prospects:
+- Count high priority leads (score 70+)
+- Find leads with email_sent=false
+- Find leads not contacted in 3+ days
+
+Generate brief text dynamically:
+"You have {X} high-priority actions today.
+{top_lead_name} scored {score} — contact 
+now. {Y} leads haven't been contacted yet.
+Your pipeline value stands at ${total}."
+
+Below brief: suggested action pills
+(clicking navigates to that lead/feature):
+"{top lead name}" → Lead Explorer
+"View pipeline" → Analytics
+"New campaign" → Campaigns
+
+--- STAT CARDS (4 in a row) ---
+Load all from real Supabase data:
+
+Card 1: Pipeline Value
+- Sum of first_offer from prospects table
+- Shows $XX,XXX
+- Sub: "{X} deals active"
+- Progress bar: % of monthly target
+
+Card 2: Hot Leads
+- Count of prospects with score 70+
+- Sub: "{X} need action today"
+  (leads with score 70+ and email_sent=false)
+- Progress bar: hot/total ratio
+
+Card 3: Reply Rate
+- email_sent=true count / total leads * 100
+- Sub: "↑ better than avg" if >20%
+- Progress bar: fill to percentage
+
+Card 4: Emails Sent
+- Count where email_sent=true
+- Sub: "{replies} replies received"
+- Progress bar: sent/total ratio
+
+Card style:
+white, border-radius: 12px
+border: 1px solid #E5E7EB
+padding: 14px 16px
+
+Number: 26px 700 #111827 letter-spacing -0.5px
+Label: 11px #9CA3AF uppercase 0.05em
+Sub: 11px colored text
+Progress bar: 6px, rounded, gradient fill
+
+--- MAIN 3 COLUMN GRID ---
+
+COLUMN 1 — WHAT TO DO NEXT:
+White card, full height
+Heading: "What to do next" 13px 600
+Orange pill: "{X} urgent"
+
+Load from GET /prospects:
+Sort by score descending
+Show top 5 leads that need action:
+  - email_sent = false AND score > 70
+  - OR follow_up_sent = false AND 
+    email_sent = true AND score > 50
+
+Each action item:
+Colored dot left (red=urgent, orange=today, blue=soon)
+Lead name 12px 500
+Company + score 11px gray
+Urgency reason 10px colored text:
+  "Opened email 4×" → red dot
+  "No reply 3 days" → orange dot  
+  "Follow up due" → blue dot
+Action button right: "Open" or "Email" 
+  or "LinkedIn" — tiny blue pill
+
+Below list:
+"View all {X} leads →" blue link
+→ navigates to Lead Explorer
+
+Zarvio insight card:
+background: #F0F7FF
+border: 1px solid #DBEAFE
+border-radius: 8px
+padding: 10px
+font-size: 11px color: #1E40AF
+Dynamic text based on data:
+"Your top lead {name} has a 
+{score}% close score. Contact 
+within 24 hours for best results."
+
+COLUMN 2 — PIPELINE FUNNEL:
+White card
+Heading: "Pipeline" 13px 600
+"Full analytics →" right link 
+  → navigates to /analytics
+
+Load real pipeline stages from Supabase:
+Count leads at each stage:
+  Leads → total leads count
+  Contacted → email_sent = true count
+  Replied → (estimate: 35% of contacted)
+  In Negotiation → prospects with 
+    health_score > 60 count
+  Closed → (track separately later)
+
+Show each stage as a labeled bar:
+
+Stage name left — count + % right
+Progress bar fills based on percentage
+Color gradient per stage:
+  Leads: #2563EB
+  Contacted: #7C3AED
+  Replied: #0EA5E9
+  Negotiation: #F59E0B
+  Closed: #10B981
+
+Below chart:
+Zarvio insight card (blue bg):
+Identify biggest drop-off stage
+"Your {stage}→{next} rate is {X}%.
+Focus on {recommendation}."
+
+COLUMN 3 — TWO STACKED CARDS:
+
+Top card — CAMPAIGNS:
+Heading: "Campaigns" 13px 600
+"All campaigns →" → /campaigns
+
+Load from campaigns (use static 
+placeholder if no campaigns API yet):
+Show max 3 campaigns
+Each campaign:
+  Name 12px 500
+  Reply rate pill (green if >25%, 
+    orange if <25%)
+  Progress bar gradient
+  "{X} leads · {Y} sent · {Z} replied" 
+  10px gray below
+
+If no campaigns:
+"No campaigns yet"
+"Create your first →" blue link
+
+Bottom card — RE-ENGAGE:
+Heading: "Re-engage" 13px 600
+Red pill: "{X} cold"
+
+Load leads where:
+email_sent = true AND 
+score > 50 AND
+no activity in 5+ days
+
+Show max 4 leads:
+Small avatar (26px, gradient initials)
+Name 12px 500
+"Gone cold · {X} days" 10px gray
+"Ping" purple text button right
+  → opens outreach modal for that lead
+
+"Re-engage all {X} →" blue link
+
+--- BOTTOM ZARVIO INPUT BAR ---
+Same as Lead Explorer:
+White card, border: 1px solid #E5E7EB
+border-radius: 12px
+padding: 12px 16px
+
+Input placeholder: 
+"Ask Zarvio about your pipeline..."
+
+Example pills:
+"What should I focus on today?"
+"Why is my close rate low?"
+"Which deals are at risk?"
+"Generate this week's report"
+"Who to re-engage today?"
+
+Send button: dark 32px rounded square with ↑
+
+When user sends message:
+Call POST /zarvio/chat with:
+{
+  "message": user_message,
+  "page": "command_center",
+  "context": {
+    "total_leads": X,
+    "hot_leads": Y,
+    "pipeline_value": Z,
+    "emails_sent": W
+  }
+}
+Show response as a Zarvio message 
+card above the input bar
+
+═══════════════════════════════════════════
+CHANGE 3 — LEAD EXPLORER FULL REDESIGN
+═══════════════════════════════════════════
+Full redesign matching this exact spec:
+
+--- OVERALL LAYOUT ---
+3 panel layout:
+LEFT: 255px sidebar — lead list
+MAIN: flex 1 — lead detail + reasoning
+No right panel — Zarvio at bottom
+
+Background: #FAFAFA
+All cards: white, border: 1px solid #E5E7EB
+border-radius: 12px
+
+--- LEFT SIDEBAR ---
+Header:
+"Leads" 13px 600
+Filter pills: "All {X}" dark · "🔥 Hot" · "Mid"
+Clicking filters the list
+
+Each lead row:
+padding: 8px 10px
+border-radius: 8px
+margin: 1px 4px
+cursor: pointer
+hover: #F9FAFB
+active: #F0F7FF + border: 1px solid #DBEAFE
+
+Row contents:
+Avatar circle (32px, gradient initials)
+Name: 12px 500 #111827
+Role · Company: 10px #9CA3AF
+Confidence bar: 3px gradient under name
+  fills based on score percentage
+Score pill: right side (green if 70+, 
+  yellow if 40-69, red if below 40)
+Source tag below bar:
+  "AI Found" — purple #EDE9FE #5B21B6
+  "CSV Import" — blue #E0F2FE #0369A1
+  "HubSpot" — orange #FEF3C7 #92400E
+
+Bottom of sidebar:
+Green pulsing dot + 
+"Zarvio active · watching" 11px
+
+--- CHATGPT SEARCH BAR (top of main) ---
+White card, border-radius: 12px
+border: 1px solid #E5E7EB
+padding: 12px 14px
+margin-bottom: 12px
+
+Search icon + input placeholder rotates:
+Every 3 seconds cycle through:
+"Find 10 CTOs at SaaS companies in London..."
+"Find funded startups in Berlin hiring sales..."
+"Find fintech founders in NYC Series A..."
+"Find IT directors at 50-500 person companies..."
+
+Example pills (clicking fills input):
+"CTOs London" "Funded Berlin" 
+"Fintech NYC" "IT directors EU"
+
+Bottom row:
+Left: "Import CSV" outlined button
+Right: blue gradient "Search" button
+
+On search click:
+1. Show loading: animated border on card
+   "Zarvio is searching..." with dots
+2. Call POST /leads/find with query
+3. Also call GET /prospects
+4. Combine results, deduplicate
+5. Update left sidebar list
+6. Select first result automatically
+
+On CSV import:
+File picker opens
+On file select: call POST /leads/upload-csv
+Loading: "AI is scoring your leads..."
+On complete: 
+  Update sidebar with new leads
+  Toast: "{X} leads imported and scored"
+
+--- MAIN DETAIL PANEL ---
+Shows when lead is selected in sidebar.
+
+TOP SECTION:
+Avatar (48px gradient initials)
+Name: 19px 600 letter-spacing -0.3px
+Role · Company · Location: 12px #6B7280
+Live signal (if email opened):
+  Green dot + "Opened your email 3× today 
+  · Last seen Xmin ago" 11px #059669
+
+Right side:
+Score pill + funding pill
+Close confidence label + 
+filled gradient bar (120px wide, 4px tall)
+"X% confidence" 10px #2563EB
+
+ZARVIO REASONING CARD:
+White card, border: 1px solid #E5E7EB
+border-radius: 12px
+
+Header: 
+Zarvio avatar (20px gradient circle) +
+"Zarvio" 12px 500 +
+"· analysed this lead" 11px #9CA3AF
+
+WHY THIS LEAD section:
+Label: "Why this lead" 
+  11px 600 #9CA3AF uppercase 0.08em
+
+Load from POST /analysis/prospect/{lead_id}
+Generate 4 reason items dynamically:
+
+Each reason item:
+Check circle left:
+  Green ✓ = positive signal
+  Orange ! = neutral/warning
+Name: 13px 500 #111827
+Explanation: 12px #6B7280 below
+border-bottom: 1px solid #F9FAFB
+
+Reasons to generate from API data:
+1. Decision maker status (from title)
+2. Funding signal (from news/explorium)
+3. Hiring signal (if detected)
+4. Tech stack budget signal
+
+HOW TO APPROACH section:
+Label: "How to approach"
+  11px 600 #9CA3AF uppercase
+
+Load from POST /negotiate/{lead_id}
+Generate 4 numbered steps:
+
+Step circle: 20px gradient circle with number
+Step title: 13px 500 #111827
+Step detail: 12px #6B7280
+
+Steps to generate:
+1. Opening hook (based on biggest signal)
+2. Pain to address (from analysis)
+3. Ask type (demo/call/meeting)
+4. Deal range + walk away price
+
+SUGGESTED FOLLOW-UPS (bottom of card):
+Like Claude's suggestions after a response:
+padding: 10px 14px
+border-top: 1px solid #F3F4F6
+flex row of pills:
+  "Write the opening email"
+  "Open Deal Room"  
+  "Find similar leads"
+  "What's her objection?"
+Clicking sends as message to Zarvio input
+
+ACTION CHIPS (below reasoning card):
+4 chips in a grid:
+"🤝 Deal Room" — on click:
+  Show Zarvio confirmation:
+  "Before opening, here's my brief:
+  Deal size: {recommended_deal_size}
+  Confidence: {health_score}%
+  Open now?"
+  Yes → navigate to Deal Room for this lead
+
+"✉ Email" — on click:
+  Zarvio asks: "What tone?"
+  Pills: Professional · Friendly · Direct
+  Generates email via /outreach/generate
+  Shows preview
+  "Send it" → calls /email/send/{lead_id}
+
+"📢 Campaign" — on click:
+  Zarvio asks: "Which campaign?"
+  List existing campaigns as pills
+  "+ Create new"
+  Confirm → adds lead to campaign
+
+"⚡ Enrich" — on click:
+  Zarvio shows progress:
+  "Running full enrichment..."
+  Calls /power-enrich/{lead_id}
+  Shows result: score change + signals found
+
+--- BOTTOM ZARVIO INPUT BAR ---
+Fixed to bottom of main panel
+border-top: 1px solid #E5E7EB
+padding: 12px 20px
+background: white
+
+Proactive suggestion card above input:
+background: #F0F7FF
+border: 1px solid #DBEAFE
+border-radius: 10px
+padding: 9px 14px
+margin-bottom: 10px
+
+Dynamic suggestion based on selected lead:
+If email opened: "Opened email 3× — 
+  strike now. Want me to write follow up?"
+If not contacted: "Not contacted yet. 
+  Want me to write the opening message?"
+If score dropped: "Score dropped. 
+  Want me to re-analyse?"
+
+Buttons: "Yes" blue + "Later" gray
+
+Input field (Claude style):
+border: 1.5px solid #E5E7EB
+border-radius: 12px
+padding: 10px 14px
+background: white
+
+Placeholder: 
+"Ask Zarvio about {lead name}, 
+or type a command..."
+
+Example pills above input:
+Change based on selected lead:
+"Why contact {first name}?"
+"Write opening email"
+"What's their budget?"
+"Find similar leads"
+
+Send button: 32px dark rounded square ↑
+
+When message sent:
+Call POST /zarvio/chat with:
+{
+  "message": user_message,
+  "page": "lead_explorer", 
+  "lead_id": selected_lead_id,
+  "context": {
+    "lead_name": "Anna Schmidt",
+    "company": "SkyLayer",
+    "score": 90,
+    "total_leads": 47,
+    "hot_leads": 12
+  }
+}
+Show Claude response as Zarvio message
+above the input (like chat history)
+If response has action → show action card
+with "Do it" button that calls the API
+
+═══════════════════════════════════════════
+LOADING STATES
+═══════════════════════════════════════════
+All data loads show skeleton screens:
+Gray animated shimmer blocks
+Same shape as the real content
+No spinners — skeleton only
+
+═══════════════════════════════════════════
+EMPTY STATES
+═══════════════════════════════════════════
+No leads: 
+  Zarvio avatar + "No leads yet"
+  "Search above to find prospects
+  or import a CSV to get started"
+
+No campaigns:
+  "No campaigns yet"
+  "Create your first campaign →"
+
+API error:
+  "Couldn't load data right now"
+  "Try again" button
+
+═══════════════════════════════════════════
+RULES
+═══════════════════════════════════════════
+- Load all real data from FastAPI backend
+- Backend URL from VITE_API_URL env variable
+- All loading states show skeletons
+- All errors show friendly messages
+- Never show raw API errors
+- Conversation history persists in session
+- Mobile: sidebar collapses to icon strip
+- Keep all existing sidebar navigation
+- Keep all other pages completely unchanged
+- Show me every file changed when done

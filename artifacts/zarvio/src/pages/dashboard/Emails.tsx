@@ -1,6 +1,6 @@
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { Button } from "@/components/ui/button";
-import { Mail, Edit3, Send, CheckCircle2 } from "lucide-react";
+import { Mail, Edit3, Send, CheckCircle2, Sparkles } from "lucide-react";
 
 export default function Emails() {
   return (

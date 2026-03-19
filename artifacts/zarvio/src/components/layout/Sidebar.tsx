@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { 
-  Zap, Search, Radio, Mail, Linkedin, Phone, 
+  LayoutDashboard, Search, Radio, Mail, Linkedin, Phone, 
   ListOrdered, Handshake, Ghost, Bookmark, 
   Megaphone, BarChart3, FileText, Crown, RefreshCw,
   Settings, LogOut
@@ -12,7 +12,7 @@ const NAV_SECTIONS = [
   {
     title: "HOME",
     items: [
-      { icon: Zap, label: "Battle Plan", path: "/dashboard", badge: "NEW" },
+      { icon: LayoutDashboard, label: "Command Center", path: "/dashboard", badge: "NEW" },
       { icon: Search, label: "Lead Explorer", path: "/dashboard/leads" },
       { icon: Radio, label: "Lead Radar", path: "/dashboard/lead-radar", dot: true },
     ]
@@ -102,7 +102,6 @@ export function Sidebar() {
                         {item.dot && <span className="w-1.5 h-1.5 rounded-full bg-gray-600" />}
                       </div>
 
-                      {/* Tooltip for collapsed state */}
                       {!expanded && (
                         <div className="absolute left-14 bg-[#1E1E2E] text-white text-xs px-2.5 py-1.5 rounded-md opacity-0 group-hover/item:opacity-100 pointer-events-none transition-opacity duration-150 whitespace-nowrap z-50">
                           {item.label}
